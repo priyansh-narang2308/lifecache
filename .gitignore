@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+dist/
+demo-packs/
+*.log
+.env*
+bench-results/
+
+# Built APKs (too large for git)
+/release

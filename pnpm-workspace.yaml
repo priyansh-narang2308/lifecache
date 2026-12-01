@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "tools/*"
+  - "apps/*"
+# React Native's native build tooling expects a flat node_modules.
+nodeLinker: hoisted
+allowBuilds:
+  esbuild: true

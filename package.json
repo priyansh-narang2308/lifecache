@@ -1,0 +1,10 @@
+{
+  "name": "lifecache",
+  "private": true,
+  "description": "LifeCache — on-device personal experience reconstruction (SNH'26, SNH-AD-05)",
+  "scripts": {
+    "gen": "pnpm --filter @lifecache/lifesim gen",
+    "test": "pnpm -r test",
+    "bench": "pnpm --filter @lifecache/bench bench"
+  }
+}
