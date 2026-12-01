@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["LifeCacheOcrModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.lifecacheocr.LifeCacheOcrModule"]
+  }
+}
