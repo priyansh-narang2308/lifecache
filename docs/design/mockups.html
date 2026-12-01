@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LifeCache Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0e0e10; --card: rgba(255,255,255,.04); --card-border: rgba(255,255,255,.06);
+    --ink: #fff; --ink2: #d4d4d4; --ink3: rgba(255,255,255,.5); --rail: rgba(255,255,255,.10);
+    --accent: #8b7cff; --conflict: #ffb224; --ok: #3dd68c;
+    --photo: #ff7a70; --shot: #5b8cff; --voice: #b48cff; --loc: #3dd6b0; --cal: #ff9f45; --msg: #4cd964; --use: #8a94a6; --doc: #f2c94c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050506; color: var(--ink); font-family: Inter, -apple-system, system-ui, sans-serif; font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+  header.page { max-width: 1680px; margin: 0 auto; padding: 40px 32px 8px; }
+  header.page h1 { font-size: 28px; font-weight: 600; }
+  header.page p { color: var(--ink3); margin-top: 6px; font-size: 15px; }
+  .legend { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .row { max-width: 1680px; margin: 0 auto; padding: 24px 32px 64px; display: flex; gap: 32px; overflow-x: auto; }
+  .col { flex: 0 0 auto; }
+  .col h2 { font-size: 13px; font-weight: 600; color: var(--ink3); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px 6px; }
+
+  .phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 0 0 10px #1a1a1d, 0 30px 80px rgba(0,0,0,.6); }
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 16px; font-weight: 600; position: relative; z-index: 5; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .scroll { position: absolute; inset: 54px 0 0 0; overflow: hidden; padding: 0 16px; }
+  .meta { color: var(--ink3); font-size: 14px; font-weight: 500; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
+  .chip.ev { background: rgba(255,255,255,.08); color: var(--ink2); }
+  .chip.inf { background: rgba(139,124,255,.16); color: #b9b0ff; }
+  .chip.cx { background: rgba(255,178,36,.16); color: var(--conflict); }
+  .chip.syn { background: rgba(255,255,255,.06); color: var(--ink3); }
+  .tile { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto; }
+  .tile svg { width: 17px; height: 17px; }
+  .pill-btn { height: 52px; border-radius: 999px; display: grid; place-items: center; font-weight: 600; font-size: 17px; }
+  .pill-btn.primary { background: #fff; color: #0e0e10; }
+  .pill-btn.ghost { background: rgba(255,255,255,.08); color: var(--ink); }
+
+  /* Tab bar */
+  .tabbar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(30,30,34,.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.08); z-index: 10; }
+  .tab { width: 74px; height: 50px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--ink3); }
+  .tab svg { width: 20px; height: 20px; }
+  .tab.on { background: rgba(255,255,255,.10); color: var(--ink); }
+
+  /* Launch */
+  .launch { position: absolute; inset: 0; background: #0e0e10; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+  .frag { position: absolute; border-radius: 18px; background: rgba(255,255,255,.92); color: #151515; box-shadow: 0 18px 40px rgba(0,0,0,.35); padding: 10px; font-size: 11px; font-weight: 600; }
+  .frag.dark { background: #1c1c21; color: #fff; border: 1px solid rgba(255,255,255,.08); }
+  .wave { display: flex; gap: 2px; align-items: center; height: 26px; }
+  .wave i { width: 3px; border-radius: 2px; background: var(--voice); display: block; }
+
+  /* Timeline */
+  .q { font-size: 24px; font-weight: 600; line-height: 30px; margin-top: 6px; }
+  .summary { margin-top: 10px; color: var(--ink2); font-size: 14.5px; line-height: 21px; }
+  .daypill { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 12px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; background: rgba(21,21,21,.64); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.06); font-size: 14px; font-weight: 600; }
+  .daypill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink3); }
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 4px; bottom: 0; border-left: 2px dashed var(--rail); }
+  .item { position: relative; margin-bottom: 10px; }
+  .item::before { content: ""; position: absolute; left: -20px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: #2a2a30; border: 2px solid var(--bg); }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 24px; padding: 12px 12px 12px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .card .body { flex: 1; min-width: 0; }
+  .card .t { font-size: 13.5px; color: var(--ink3); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .card .title { font-size: 16.5px; font-weight: 600; line-height: 21px; margin-top: 3px; }
+  .card .sub { font-size: 13.5px; color: var(--ink3); margin-top: 4px; line-height: 18px; }
+  .card.inf { background: rgba(139,124,255,.035); border: 1.5px dashed rgba(139,124,255,.45); }
+  .card.inf .title { color: var(--ink2); font-weight: 500; }
+  .card.cx { background: rgba(255,178,36,.07); border: 1px solid rgba(255,178,36,.45); }
+  .thumb { width: 64px; height: 64px; border-radius: 16px; flex: 0 0 auto; overflow: hidden; }
+  .meter { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+  .meter i { width: 3px; border-radius: 1px; background: rgba(255,255,255,.18); display: block; }
+  .meter i.f { background: var(--ink2); }
+  .versus { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .versus div { border-radius: 12px; padding: 7px 9px; font-size: 12px; line-height: 16px; }
+  .versus .a { background: rgba(255,255,255,.05); color: var(--ink3); text-decoration: line-through; text-decoration-color: rgba(255,178,36,.6); }
+  .versus .b { background: rgba(61,214,140,.10); color: var(--ink); }
+  .fade-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(transparent, var(--bg) 70%); z-index: 6; }
+
+  /* Sheet */
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.55); z-index: 7; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 690px; background: #17171b; border-radius: 28px 28px 0 0; z-index: 8; padding: 10px 20px 34px; border-top: 1px solid rgba(255,255,255,.08); }
+  .grabber { width: 38px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 18px; }
+  .side { border-radius: 20px; padding: 14px; }
+  .side h4 { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); }
+  .side .big { font-size: 17px; font-weight: 600; margin-top: 6px; line-height: 22px; }
+  .side ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
+  .side li { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink2); }
+  .side li .tile { width: 24px; height: 24px; border-radius: 7px; }
+  .side li .tile svg { width: 13px; height: 13px; }
+
+  /* Privacy */
+  .stat { margin-top: 22px; border-radius: 28px; padding: 22px; background: radial-gradient(120% 100% at 0% 0%, rgba(61,214,140,.18), rgba(61,214,140,.03) 60%), var(--card); border: 1px solid rgba(61,214,140,.22); }
+  .stat .num { font-size: 52px; font-weight: 700; letter-spacing: -.02em; color: var(--ok); line-height: 56px; }
+  .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 12px 0 10px; gap: 2px; }
+  .list { background: var(--card); border: 1px solid var(--card-border); border-radius: 24px; margin-top: 14px; }
+  .list .li { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-top: 1px solid rgba(255,255,255,.05); }
+  .list .li:first-child { border-top: 0; }
+  .list .li .name { flex: 1; font-size: 15px; font-weight: 500; }
+  .section-title { font-size: 13px; font-weight: 600; color: var(--ink3); text-transform: uppercase; letter-spacing: .05em; margin: 22px 4px 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="page">
+  <h1>LifeCache — design mockups</h1>
+  <p>Static mockups for approval. Data is the synthetic demo day (seed 42), exactly as the engine reconstructs it.</p>
+  <div class="legend">
+    <span class="chip ev">Evidence · solid</span>
+    <span class="chip inf">Inferred · dashed violet</span>
+    <span class="chip cx">Conflict · amber</span>
+  </div>
+</header>
+
+<div class="row">
+
+  <!-- 1. LAUNCH -->
+  <div class="col">
+    <h2>1 · Launch</h2>
+    <div class="phone">
+      <div class="launch">
+        <div class="blob" style="width:300px;height:300px;left:-60px;top:80px;background:#8b7cff"></div>
+        <div class="blob" style="width:260px;height:260px;right:-70px;top:220px;background:#ff7a90"></div>
+        <div class="blob" style="width:240px;height:240px;left:60px;top:400px;background:#ffc46b;opacity:.35"></div>
+
+        <div class="frag" style="left:34px;top:120px;width:120px;transform:rotate(-9deg)">
+          <div style="height:78px;border-radius:12px;background:linear-gradient(135deg,#1d2540,#3b4a7a);display:grid;place-items:center;color:#e8ecff;font-size:10px;text-align:center;padding:6px">Team 2 — Campus IoT Mesh</div>
+          <div style="margin-top:7px;display:flex;justify-content:space-between"><span>Photo</span><span style="color:#888">10:33</span></div>
+        </div>
+        <div class="frag dark" style="right:30px;top:110px;width:150px;transform:rotate(7deg)">
+          <div style="display:flex;gap:8px;align-items:center"><div class="tile" style="background:rgba(180,140,255,.18);color:var(--voice);width:26px;height:26px"><svg><use href="#i-mic"/></svg></div>Voice note</div>
+          <div class="wave" style="margin-top:8px">
+            <i style="height:8px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:8px"></i>
+          </div>
+        </div>
+        <div class="frag" style="left:44px;top:300px;width:170px;transform:rotate(5deg);background:#dcf8c6">
+          <div style="color:#4a7c3a;font-size:10px">CSE Project Team</div>
+          <div style="font-weight:500;font-size:12px;margin-top:3px">Final deck for the report 📎</div>
+          <div style="color:#6b8a5e;font-size:10px;text-align:right;margin-top:3px">10:59</div>
+        </div>
+        <div class="frag" style="right:40px;top:290px;width:104px;transform:rotate(-6deg);text-align:center;padding:0;overflow:hidden">
+          <div style="background:#ff9f45;color:#fff;font-size:10px;padding:5px 0;letter-spacing:.06em">THU</div>
+          <div style="font-size:34px;font-weight:700;padding:4px 0 0">26</div>
+          <div style="font-size:9.5px;color:#666;padding:0 6px 9px">CS301 Presentation · 10:00</div>
+        </div>
+        <div class="frag dark" style="left:150px;top:200px;width:96px;transform:rotate(-3deg);padding:8px">
+          <div style="height:58px;border-radius:10px;background:#20302b;position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:12px 12px"></div>
+            <div style="position:absolute;left:38px;top:16px;color:var(--loc)"><svg width="20" height="20"><use href="#i-pin"/></svg></div>
+          </div>
+          <div style="margin-top:6px;font-size:10px">Seminar Hall B</div>
+        </div>
+
+        <div style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center">
+          <div style="height:90px;border-left:2px dashed rgba(255,255,255,.35)"></div>
+        </div>
+
+        <div style="position:absolute;left:28px;right:28px;bottom:150px;text-align:center">
+          <div style="font-size:40px;font-weight:700;letter-spacing:-.02em">LifeCache</div>
+          <div style="color:var(--ink2);font-size:17px;line-height:24px;margin-top:10px">Your phone remembers.<br/>LifeCache shows how.</div>
+        </div>
+        <div style="position:absolute;left:24px;right:24px;bottom:62px"><div class="pill-btn primary">Get started</div></div>
+        <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center" class="meta">Everything stays on this phone</div>
+      </div>
+      <div class="status"><span>9:41</span><span class="r">●●● ▮</span></div>
+    </div>
+  </div>
+
+  <!-- 2. RECONSTRUCTION -->
+  <div class="col">
+    <h2>2 · Reconstruction</h2>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="r">●●● ▮</span></div>
+      <div class="scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="chip syn">Demo day · synthetic</span>
+          <span class="meta">Thu, 26 Nov</span>
+        </div>
+        <div class="q">What happened during my presentation last Thursday?</div>
+        <div class="summary">Presented in <b style="color:#fff">Seminar Hall B</b>, not Room 204. Session started ~15 min late. Built from 42 pieces of evidence.</div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <div class="tile" style="background:rgba(255,122,112,.14);color:var(--photo);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-camera"/></svg></div>
+          <div class="tile" style="background:rgba(180,140,255,.14);color:var(--voice);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-mic"/></svg></div>
+          <div class="tile" style="background:rgba(76,217,100,.14);color:var(--msg);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-msg"/></svg></div>
+          <div class="tile" style="background:rgba(61,214,176,.14);color:var(--loc);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-pin"/></svg></div>
+          <div class="tile" style="background:rgba(138,148,166,.14);color:var(--use);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-app"/></svg></div>
+          <div class="tile" style="background:rgba(255,159,69,.14);color:var(--cal);width:26px;height:26px;border-radius:8px"><svg width="14" height="14"><use href="#i-cal"/></svg></div>
+        </div>
+
+        <div class="daypill"><span class="dot"></span>Morning<span class="meta" style="font-weight:500">09:00 – 12:00</span></div>
+
+        <div class="timeline">
+          <div class="item"><div class="card inf">
+            <div class="body"><div class="t">09:12 <span class="chip inf"><svg width="11" height="11"><use href="#i-spark"/></svg>Inferred</span></div>
+              <div class="title">Arrived at Northfield campus</div>
+              <div class="sub">From location readings · <span class="meter"><i class="f" style="height:4px"></i><i class="f" style="height:7px"></i><i class="f" style="height:10px"></i></span></div></div>
+          </div></div>
+
+          <div class="item"><div class="card">
+            <div class="body"><div class="t">09:40 <span class="chip ev">Evidence</span></div>
+              <div class="title">Opened PowerPoint</div>
+              <div class="sub">Final_Presentation_v3 · Central Library</div></div>
+            <div class="tile" style="background:rgba(138,148,166,.14);color:var(--use)"><svg><use href="#i-app"/></svg></div>
+          </div></div>
+
+          <div class="item"><div class="card cx">
+            <div class="body"><div class="t">09:58 – 11:17 <span class="chip cx"><svg width="11" height="11"><use href="#i-split"/></svg>Conflict</span></div>
+              <div class="title">CS301 Project Presentation</div>
+              <div class="versus"><div class="a">Calendar: Room 204, 10:00</div><div class="b">Phone: Seminar Hall B, from ~10:15</div></div></div>
+          </div></div>
+
+          <div class="item"><div class="card">
+            <div class="body"><div class="t">10:15 <span class="chip ev">Evidence</span></div>
+              <div class="title">Voice note</div>
+              <div class="sub">“…each team gets ten minutes plus five for questions. It’s in Seminar Hall B, not room 204.”</div></div>
+            <div class="tile" style="background:rgba(180,140,255,.14);color:var(--voice)"><svg><use href="#i-mic"/></svg></div>
+          </div></div>
+
+          <div class="item"><div class="card inf">
+            <div class="body"><div class="t">10:29 – 11:03 <span class="chip inf"><svg width="11" height="11"><use href="#i-spark"/></svg>Inferred</span></div>
+              <div class="title">Probably stayed in Seminar Hall B</div>
+              <div class="sub">No location data for 34 min · phone used 6 times</div></div>
+          </div></div>
+
+          <div class="item"><div class="card">
+            <div class="body"><div class="t">10:33 <span class="chip ev">Evidence</span></div>
+              <div class="title">Took a photo</div>
+              <div class="sub">Seminar Hall B · camera time + GPS</div></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#1d2540,#3b4a7a);display:grid;place-items:center;font-size:8.5px;color:#e8ecff;text-align:center;padding:4px">Team 2 — Campus IoT Mesh</div>
+          </div></div>
+
+          <div class="item"><div class="card">
+            <div class="body"><div class="t">10:59 <span class="chip ev">Evidence</span></div>
+              <div class="title">Shared the deck</div>
+              <div class="sub">Final_Presentation_v3.pdf → CSE Project Team</div></div>
+            <div class="tile" style="background:rgba(76,217,100,.14);color:var(--msg)"><svg><use href="#i-msg"/></svg></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="fade-bottom"></div>
+      <div class="tabbar">
+        <div class="tab on"><svg><use href="#i-search"/></svg>Ask</div>
+        <div class="tab"><svg><use href="#i-days"/></svg>Days</div>
+        <div class="tab"><svg><use href="#i-layers"/></svg>Sources</div>
+        <div class="tab"><svg><use href="#i-lock"/></svg>Privacy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CONFLICT SHEET -->
+  <div class="col">
+    <h2>3 · Conflict</h2>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="r">●●● ▮</span></div>
+      <div class="scroll" style="opacity:.5">
+        <div class="q" style="margin-top:10px">CS301 Project Presentation</div>
+        <div class="meta" style="margin-top:6px">Thu 26 Nov · 09:58 – 11:17</div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grabber"></div>
+        <span class="chip cx"><svg width="11" height="11"><use href="#i-split"/></svg>Conflict</span>
+        <div style="font-size:22px;font-weight:600;margin-top:10px;line-height:28px">Where was the presentation?</div>
+
+        <div style="margin-top:14px;height:118px;border-radius:20px;background:#1a2621;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px"></div>
+          <svg width="350" height="118" style="position:absolute;inset:0"><line x1="95" y1="80" x2="262" y2="34" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="5 5"/></svg>
+          <div style="position:absolute;left:78px;top:52px;color:var(--ok);text-align:center"><svg width="30" height="30"><use href="#i-pin"/></svg></div>
+          <div style="position:absolute;left:46px;top:86px;font-size:11px;font-weight:600;color:var(--ok)">Seminar Hall B</div>
+          <div style="position:absolute;left:248px;top:8px;color:var(--conflict)"><svg width="26" height="26"><use href="#i-pin"/></svg></div>
+          <div style="position:absolute;left:230px;top:36px;font-size:11px;font-weight:600;color:var(--conflict)">Room 204</div>
+          <div style="position:absolute;left:160px;top:48px;font-size:11px;font-weight:600;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:999px">340 m</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="side" style="background:rgba(255,178,36,.07);border:1px solid rgba(255,178,36,.3)">
+            <h4>Calendar says</h4>
+            <div class="big">Room 204,<br/>Academic Block A</div>
+            <ul><li><div class="tile" style="background:rgba(255,159,69,.16);color:var(--cal)"><svg><use href="#i-cal"/></svg></div>A plan, set 3 days earlier</li></ul>
+          </div>
+          <div class="side" style="background:rgba(61,214,140,.08);border:1px solid rgba(61,214,140,.3)">
+            <h4>Phone says</h4>
+            <div class="big">Seminar Hall B,<br/>Admin Block</div>
+            <ul>
+              <li><div class="tile" style="background:rgba(61,214,176,.16);color:var(--loc)"><svg><use href="#i-pin"/></svg></div>9 location readings</li>
+              <li><div class="tile" style="background:rgba(180,140,255,.16);color:var(--voice)"><svg><use href="#i-mic"/></svg></div>Your voice note</li>
+              <li><div class="tile" style="background:rgba(76,217,100,.16);color:var(--msg)"><svg><use href="#i-msg"/></svg></div>“Yes Hall B”</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:14px;color:var(--ink2);font-size:14px;line-height:20px">Readings and your own notes record where you actually were; the calendar only records the plan.</div>
+        <div style="display:grid;gap:8px;margin-top:14px">
+          <div class="pill-btn primary">Looks right</div>
+          <div class="pill-btn ghost">It was Room 204</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PRIVACY -->
+  <div class="col">
+    <h2>4 · Privacy</h2>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="r">✈︎ ▮</span></div>
+      <div class="scroll">
+        <div style="font-size:28px;font-weight:600;margin-top:6px">Privacy</div>
+        <div class="stat">
+          <div class="num">0 bytes</div>
+          <div style="font-size:16px;font-weight:600;margin-top:4px">left this device</div>
+          <div class="meta" style="margin-top:6px">Everything is processed on this phone · checked just now</div>
+        </div>
+
+        <div class="section-title">Stored on this phone</div>
+        <div class="list" style="padding:14px 16px">
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:600">1,284 items</span><span class="meta">38 MB · encrypted</span></div>
+          <div class="bar">
+            <span style="flex:34;background:var(--photo)"></span><span style="flex:18;background:var(--loc)"></span><span style="flex:16;background:var(--msg)"></span><span style="flex:12;background:var(--use)"></span><span style="flex:8;background:var(--shot)"></span><span style="flex:6;background:var(--voice)"></span><span style="flex:4;background:var(--cal)"></span><span style="flex:2;background:var(--doc)"></span>
+          </div>
+          <div class="meta" style="font-size:12.5px">Photos · Location · Messages · App usage · Screenshots · Voice · Calendar · Docs</div>
+        </div>
+
+        <div class="section-title">On-device models</div>
+        <div class="list">
+          <div class="li"><div class="tile" style="background:rgba(91,140,255,.14);color:var(--shot)"><svg><use href="#i-doc"/></svg></div><span class="name">Text recognition</span><span class="meta">Built in</span></div>
+          <div class="li"><div class="tile" style="background:rgba(180,140,255,.14);color:var(--voice)"><svg><use href="#i-mic"/></svg></div><span class="name">Speech to text</span><span class="meta">75 MB</span></div>
+          <div class="li"><div class="tile" style="background:rgba(139,124,255,.14);color:var(--accent)"><svg><use href="#i-spark"/></svg></div><span class="name">Narration</span><span class="meta">Optional</span></div>
+        </div>
+
+        <div class="list" style="margin-top:14px">
+          <div class="li"><span class="name">How accurate is LifeCache?</span><span class="meta">99% on 50 test days</span><svg width="16" height="16" style="color:var(--ink3)"><use href="#i-chev"/></svg></div>
+          <div class="li"><span class="name" style="color:#ff6b6b">Delete everything</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg><use href="#i-search"/></svg>Ask</div>
+        <div class="tab"><svg><use href="#i-days"/></svg>Days</div>
+        <div class="tab"><svg><use href="#i-layers"/></svg>Sources</div>
+        <div class="tab on"><svg><use href="#i-lock"/></svg>Privacy</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

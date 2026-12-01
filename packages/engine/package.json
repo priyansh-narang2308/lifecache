@@ -1,0 +1,19 @@
+{
+  "name": "@lifecache/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LifeCache reconstruction engine: turns phone observations into an evidence-graded experience graph. Pure TypeScript, no platform dependencies.",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}
