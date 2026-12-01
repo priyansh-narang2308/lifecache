@@ -186,9 +186,12 @@ async function slideCover() {
 
   // Right: real app screens on a soft sage panel.
   card(s, 7.35, 0.55, W - 7.35 - M, 6.4, { fill: K.sageL, line: null, r: 0.25 });
-  phone(s, 'answer', 7.62, 0.78, 5.4, 'LifeCache answer screen with cited sentences');
-  phone(s, 'days', 10.15, 1.05, 5.4, 'LifeCache Days screen with map and timeline');
-  txt(s, 'Real screens · iPhone 17 Pro simulator · synthetic demo day', { x: 7.6, y: 6.52, w: W - M - 7.6 - 0.25, h: 0.25, fontSize: 9.5, color: K.sageDeep, align: 'center' });
+  // Two phones centred in the panel, with equal space on both sides and between them.
+  const PX = 7.35, PW = W - M - PX, PH = 4.95, pw = PH * PHONE_RATIO, pg = 0.1;
+  const px0 = PX + (PW - (2 * pw + pg)) / 2;
+  phone(s, 'answer', px0, 0.8, PH, 'LifeCache answer screen with cited sentences');
+  phone(s, 'days', px0 + pw + pg, 1.15, PH, 'LifeCache Days screen with map and timeline');
+  txt(s, 'Real screens · iPhone 17 Pro simulator · synthetic demo day', { x: PX, y: 6.42, w: PW, h: 0.25, fontSize: 9.5, color: K.sageDeep, align: 'center' });
 
   s.addNotes('LifeCache, by Priyansh Narang. App Development track, project SNH-AD-05: a personal experience reconstruction engine. It rebuilds what happened in your day from data already on your phone, and shows its evidence for every step.');
 }
@@ -410,9 +413,6 @@ async function slideBuilt() {
     txt(s, d, { x: x + 0.18, y: y + 0.64, w: tw - 0.3, h: 0.5, fontSize: 9.5, color: K.ink2, lineSpacingMultiple: 0.95 });
   });
 
-  txt(s, 'Development began on 12 Oct 2026 with the organisers’ approval; the full history and AI-assistance disclosure are in docs/disclosure.md.', {
-    x: M, y: 6.68, w: CW, h: 0.22, fontSize: 9, color: K.muted,
-  });
   s.addNotes('Stack and deliverables. Test counts come from running pnpm test: 96 engine, 22 LifeSim and 23 benchmark tests, all passing.');
 }
 
