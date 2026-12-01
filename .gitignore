@@ -8,3 +8,12 @@ bench-results/
 
 # Built APKs (too large for git)
 /release
+
+# demo video: large local-only inputs and intermediates
+demo-video/models/
+demo-video/build/
+demo-video/.sim-backup/
+
+# Demo video and presentation are submitted separately, not kept in the repo
+demo-video/
+presentation/
