@@ -1,0 +1,25 @@
+{
+  "name": "@lifecache/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Benchmark runner: scores the LifeCache engine against LifeSim ground truth, alongside two baselines",
+  "type": "module",
+  "scripts": {
+    "bench": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "export-demo": "tsx src/exportDemo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "@lifecache/engine": "workspace:*",
+    "@lifecache/lifesim": "workspace:*",
+    "pdf-lib": "^1.17.1",
+    "piexifjs": "^1.0.6"
+  }
+}
