@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * LifeCache design tokens (docs/design-brief.md §3).
+ * Channels only ("R G B"), so Tailwind can add opacity: bg-accent/15.
+ * The shadcn names (primary, muted, card…) keep React Native Reusables components on-theme.
+ * LifeCache is dark only: these are the only values.
+ */
+@layer base {
+  :root {
+    --background: 14 14 16;
+    --foreground: 255 255 255;
+    --surface: 255 255 255;
+    --accent: 139 124 255;
+    --conflict: 255 178 36;
+    --ok: 61 214 140;
+
+    --card: 24 24 27;
+    --card-foreground: 255 255 255;
+    --popover: 24 24 27;
+    --popover-foreground: 255 255 255;
+    --primary: 255 255 255;
+    --primary-foreground: 14 14 16;
+    --secondary: 38 38 42;
+    --secondary-foreground: 255 255 255;
+    --muted: 38 38 42;
+    --muted-foreground: 149 149 149;
+    --destructive: 255 107 107;
+    --border: 38 38 42;
+    --input: 38 38 42;
+    --ring: 139 124 255;
+    --radius: 1.5rem;
+  }
+}
