@@ -1,0 +1,15 @@
+{
+  "name": "lifecache-presentation",
+  "private": true,
+  "description": "Builds the SNH 2026 deck: node build.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.4.0",
+    "sharp": "^0.33.5"
+  }
+}
