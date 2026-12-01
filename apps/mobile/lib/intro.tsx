@@ -9,6 +9,8 @@ export type IntroPhase = 'launch' | 'onboarding' | null;
 
 type IntroState = {
   phase: IntroPhase;
+  /** True while the onboarding cards still follow the launch animation (first launch). */
+  onboardingNext: boolean;
   /** Called by the animation's "Get started" button: onboarding follows, the first time only. */
   finishLaunch: () => void;
   /** Called when the onboarding cards are done or skipped. */
@@ -27,6 +29,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
   const value = React.useMemo<IntroState>(
     () => ({
       phase,
+      onboardingNext: Storage.getItemSync(ONBOARDED_KEY) !== '1',
       finishLaunch: () => {
         Storage.setItemSync(SEEN_KEY, '1');
         setPhase(Storage.getItemSync(ONBOARDED_KEY) === '1' ? null : 'onboarding');

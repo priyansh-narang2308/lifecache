@@ -339,7 +339,14 @@ const styles = StyleSheet.create({
   dot: { position: 'absolute', left: SPARK / 2 - 4.5, top: SPARK / 2 - 4.5, width: 9, height: 9, borderRadius: 5, backgroundColor: '#FFFFFF' },
 });
 
-export function LaunchAnimation({ onDone }: { onDone: () => void }) {
+export function LaunchAnimation({
+  onDone,
+  fadeOut = true,
+}: {
+  onDone: () => void;
+  /** Fade to the app. Off when the onboarding cards follow, so the app never shows between them. */
+  fadeOut?: boolean;
+}) {
   const { width, height } = useWindowDimensions();
   const reduce = useReducedMotion();
   const sx = width / DESIGN_W;
@@ -400,6 +407,7 @@ export function LaunchAnimation({ onDone }: { onDone: () => void }) {
   const screenStyle = useAnimatedStyle(() => ({ opacity: screen.value }));
 
   const finish = () => {
+    if (!fadeOut) return onDone();
     screen.value = withTiming(0, { duration: 260 });
     setTimeout(onDone, 280);
   };

@@ -24,7 +24,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /** ① Pieces of a day, each holding part of it. */
@@ -165,8 +165,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   };
 
   return (
+    // Opaque from the first frame (no fade in), so the app never shows through on the hand-off
+    // from the launch animation, which shares this background colour.
     <Animated.View
-      entering={FadeIn.duration(320)}
       exiting={FadeOut.duration(240)}
       style={[StyleSheet.absoluteFill, { backgroundColor: t.background, zIndex: 100 }]}>
       <View style={{ height: insets.top + 52, paddingTop: insets.top + 8 }} className="items-end px-5">

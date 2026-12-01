@@ -102,7 +102,7 @@ export default function RootLayout() {
 /** The first-launch animation, then the onboarding cards, drawn over the app. */
 function IntroOverlay() {
   const intro = useIntro();
-  if (intro.phase === 'launch') return <LaunchAnimation onDone={intro.finishLaunch} />;
+  if (intro.phase === 'launch') return <LaunchAnimation onDone={intro.finishLaunch} fadeOut={!intro.onboardingNext} />;
   if (intro.phase === 'onboarding') return <Onboarding onDone={intro.finishOnboarding} />;
   return null;
 }
