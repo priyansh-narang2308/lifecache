@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.lifecache'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.lifecacheandroid"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // NotificationManagerCompat, for the notification-access check.
+  implementation "androidx.core:core-ktx:1.13.1"
+}
