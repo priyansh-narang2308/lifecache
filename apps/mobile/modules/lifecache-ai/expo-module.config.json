@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["LifeCacheAiModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.lifecacheai.LifeCacheAiModule"]
+  }
+}
