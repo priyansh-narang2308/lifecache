@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.lifecache'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.lifecacheocr"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // ML Kit text recognition with the Latin model bundled in the app: works offline, on the phone.
+  implementation "com.google.mlkit:text-recognition:16.0.1"
+}
