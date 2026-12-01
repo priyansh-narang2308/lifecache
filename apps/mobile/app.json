@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "LifeCache",
+    "slug": "lifecache",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "lifecache",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.priyanshnarang.lifecache",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "LifeCache turns your voice notes into text on this phone, so you can search them. The audio never leaves the phone."
+      }
+    },
+    "android": {
+      "package": "com.priyanshnarang.lifecache",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0E0E10",
+        "monochromeImage": "./assets/images/adaptive-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#0E0E10"
+        }
+      ],
+      "expo-status-bar",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "LifeCache notes where you are to rebuild your days. It stays on this phone.",
+          "locationAlwaysAndWhenInUsePermission": "With Always, LifeCache notes where you go even when it is closed, so your days are complete. It stays on this phone.",
+          "locationAlwaysPermission": "With Always, LifeCache notes where you go even when it is closed, so your days are complete. It stays on this phone.",
+          "motionUsagePermission": false,
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "LifeCache reads when and where your photos and screenshots were taken to rebuild your days. Nothing leaves this phone.",
+          "savePhotosPermission": false,
+          "isAccessMediaLocationEnabled": true,
+          "granularPermissions": ["photo"]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "LifeCache records the voice notes you make in it. They stay on this phone.",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "LifeCache compares what you planned with what your phone saw, to rebuild your days. Your calendar stays on this phone.",
+          "remindersPermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "backgroundColor": "#0E0E10",
+    "extra": {
+      "eas": {
+        "projectId": "768104a0-871f-4ba7-88be-b426d49aca84"
+      }
+    },
+    "owner": "priyansh230888"
+  }
+}
