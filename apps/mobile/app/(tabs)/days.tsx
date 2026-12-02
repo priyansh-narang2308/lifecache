@@ -7,23 +7,28 @@ import { DayPartPill } from '@/components/timeline/day-part-pill';
 import { DayStrip } from '@/components/timeline/day-strip';
 import { Dot, Rail, reveal } from '@/components/timeline/rail';
 import { EventCard } from '@/components/timeline/event-card';
+import { ToneFilterBar } from '@/components/timeline/tone-filter-bar';
+import { Surface } from '@/components/surface';
 import { T } from '@/components/typography';
 import { buildDayMap } from '@/lib/day-map';
 import { useDemo, useSources, useTimeline } from '@/lib/store';
 import {
   buildTimeline,
+  countDayTones,
   dayStart,
   daysWithEvents,
   eventSpokenLabel,
   eventsOn,
+  filterDayParts,
   longDate,
   shortDate,
   type DayPart,
+  type ToneFilter,
 } from '@/lib/timeline';
 import { useTokens } from '@/lib/use-tokens';
 import { localClock } from '@lifecache/engine';
 import { useRouter } from 'expo-router';
-import { CameraIcon, FlaskConicalIcon, ShuffleIcon, SmartphoneIcon, SparklesIcon } from 'lucide-react-native';
+import { CameraIcon, FlaskConicalIcon, SmartphoneIcon } from 'lucide-react-native';
 import * as React from 'react';
 import { Pressable, SectionList, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -88,6 +93,7 @@ export default function DaysScreen() {
   // One day at a time; the newest day with events unless the user picked another.
   const days = React.useMemo(() => (graph ? daysWithEvents(graph, tz) : []), [graph, tz]);
   const [picked, setPicked] = React.useState<string | null>(null);
+  const [filter, setFilter] = React.useState<ToneFilter>('all');
   const day = picked && days.includes(picked) ? picked : days[days.length - 1];
   const dayEvents = React.useMemo(
     () => (graph && day ? eventsOn(graph, day, tz) : []),
@@ -98,17 +104,19 @@ export default function DaysScreen() {
     () => (graph && config && day ? buildTimeline(graph, config, dayEvents, dayStart(day, tz)) : []),
     [graph, config, dayEvents, day, tz]
   );
+  const toneCounts = React.useMemo(() => countDayTones(parts), [parts]);
+  const visibleParts = React.useMemo(() => filterDayParts(parts, filter), [parts, filter]);
   const dayMap = React.useMemo(
     () => (graph && config ? buildDayMap(graph, config, dayEvents) : null),
     [graph, config, dayEvents]
   );
   const sections = React.useMemo<Section[]>(() => {
     let order = 0;
-    return parts.map((part) => ({
+    return visibleParts.map((part) => ({
       part,
       data: part.events.map((item, i) => ({ item, order: order++, first: i === 0 })),
     }));
-  }, [parts]);
+  }, [visibleParts]);
 
   // "12 pieces of evidence and 40 location readings", leaving out whichever is none.
   const builtFrom = React.useMemo(() => {
@@ -173,10 +181,8 @@ export default function DaysScreen() {
           <DayMap map={dayMap} />
         </View>
       ) : null}
-      <View className="mt-4 flex-row flex-wrap gap-2">
-        <Chip kind="evidence" label="Evidence" />
-        <Chip kind="inferred" label="Inferred" icon={SparklesIcon} />
-        <Chip kind="conflict" label="Conflict" icon={ShuffleIcon} />
+      <View className="mt-4">
+        <ToneFilterBar selected={filter} counts={toneCounts} onSelect={setFilter} />
       </View>
       <T variant="meta" className="mt-3 text-[13px]">
         Rebuilt on this phone in {Math.max(1, Math.round(reconstructMs ?? 0))} ms · nothing uploaded
@@ -217,6 +223,15 @@ export default function DaysScreen() {
           </View>
         )}
         renderSectionFooter={() => <View style={{ height: 6 }} />}
+        ListEmptyComponent={
+          <Surface className="mt-4 gap-3 p-4">
+            <T variant="cardTitle">No matching events</T>
+            <T className="text-[14.5px] leading-[21px]">
+              Nothing on {shortDate(noon, tz)} matches the {filter} filter.
+            </T>
+            <PillButton label="Show all events" kind="ghost" onPress={() => setFilter('all')} />
+          </Surface>
+        }
         initialNumToRender={REVEALED}
         windowSize={7}
         showsVerticalScrollIndicator={false}
