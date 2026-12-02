@@ -43,7 +43,7 @@ pnpm bench --packs demo-packs/bench         # score all 60 days
 |---|---|---|---|---|---|
 | Presentation | 100% (76%) | 100% | 98% | 100% / 100% | 6 / 9 |
 | Class | 99% (68%) | 99% | 97% | 100% / 100% | 10 / 12 |
-| Trip | 92% (80%) | 99% | 96% | 100% / 100% | — |
+| Trip | 91% (80%) | 99% | 96% | 100% / 100% | — |
 
 **Baselines.** *Stay-point* is the classic two-threshold method (100 m / 5 min) with nearest-place labelling. *Calendar-trusting* puts files in time order and takes the calendar's word for what happened where.
 
