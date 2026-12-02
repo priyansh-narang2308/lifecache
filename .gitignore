@@ -5,6 +5,7 @@ demo-packs/
 *.log
 .env*
 bench-results/
+**/.gradle/
 
 # Built APKs (too large for git)
 /release
