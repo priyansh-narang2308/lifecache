@@ -2,6 +2,7 @@ import { MomentCard, MomentNumber } from '@/components/answer/moment-card';
 import { Narration } from '@/components/answer/narration';
 import { Chip } from '@/components/chip';
 import { BackButton } from '@/components/nav/back-button';
+import { ShareButton } from '@/components/nav/share-button';
 import { StatusBarScrim } from '@/components/nav/status-bar-scrim';
 import { PillButton } from '@/components/pill-button';
 import { SourceTile } from '@/components/source-tile';
@@ -13,6 +14,7 @@ import { useDemo, useTimeline } from '@/lib/store';
 import { buildBrief, type Brief, type Moment } from '@/lib/moments';
 import { useNarration } from '@/lib/narration';
 import { useRecent } from '@/lib/recent';
+import { formatAnswerReport } from '@/lib/report';
 import { countOf } from '@/lib/sources';
 import { longDate } from '@/lib/timeline';
 import { useTokens } from '@/lib/use-tokens';
@@ -34,7 +36,7 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import * as React from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
 import Animated, {
   FadeInDown,
   useAnimatedRef,
@@ -113,7 +115,7 @@ export default function AnswerScreen() {
   const t = useTokens();
   const demo = useDemo();
   const recent = useRecent();
-  const { graph, config, now } = useTimeline();
+  const { graph, config, now, dataset } = useTimeline();
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.value = e.contentOffset.y;
@@ -318,6 +320,25 @@ export default function AnswerScreen() {
       </Animated.ScrollView>
       <StatusBarScrim height={insets.top + 14} colour={t.background} scrollY={scrollY} />
       <BackButton />
+      {answer.status !== 'nothing-then' ? (
+        <ShareButton
+          label="Share answer summary"
+          onPress={() => {
+            void Share.share({
+              title: q,
+              message: formatAnswerReport({
+                question: q,
+                answer,
+                brief,
+                narration,
+                graph,
+                config,
+                synthetic: dataset?.synthetic,
+              }),
+            });
+          }}
+        />
+      ) : null}
     </View>
   );
 }
