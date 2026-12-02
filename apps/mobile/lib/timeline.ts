@@ -11,6 +11,7 @@ import {
 } from '@lifecache/engine';
 
 export type Tone = 'evidence' | 'inferred' | 'conflict';
+export type ToneFilter = 'all' | Tone;
 
 export type Moment = { claim: Claim; source: Source };
 
@@ -178,6 +179,44 @@ export function buildTimeline(
     else parts.push({ label, events: [te], from: Math.max(te.event.start, dayFrom) });
   }
   return parts;
+}
+
+/** Whether an event card contains items matching a timeline filter chip. */
+export function matchesToneFilter(item: TimelineEvent, filter: ToneFilter): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'evidence') return item.tone === 'evidence' || item.moments.length > 0;
+  if (filter === 'inferred') return item.tone === 'inferred' || item.inferences.length > 0;
+  return item.tone === 'conflict' || item.notes.length > 0;
+}
+
+/** Event counts per filter chip across a day's sections. */
+export function countDayTones(parts: DayPart[]): Record<ToneFilter, number> {
+  const counts: Record<ToneFilter, number> = { all: 0, evidence: 0, inferred: 0, conflict: 0 };
+  for (const part of parts) {
+    for (const item of part.events) {
+      counts.all += 1;
+      if (matchesToneFilter(item, 'evidence')) counts.evidence += 1;
+      if (matchesToneFilter(item, 'inferred')) counts.inferred += 1;
+      if (matchesToneFilter(item, 'conflict')) counts.conflict += 1;
+    }
+  }
+  return counts;
+}
+
+/** Keep only events matching `filter`, dropping empty parts and tightening each part's start. */
+export function filterDayParts(parts: DayPart[], filter: ToneFilter): DayPart[] {
+  if (filter === 'all') return parts;
+  const out: DayPart[] = [];
+  for (const part of parts) {
+    const events = part.events.filter((item) => matchesToneFilter(item, filter));
+    if (!events.length) continue;
+    out.push({
+      ...part,
+      from: Math.max(part.from, events[0]!.event.start),
+      events,
+    });
+  }
+  return out;
 }
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
