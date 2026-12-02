@@ -100,6 +100,16 @@ describe("parseQuestion — parts of the day and times", () => {
     expect(parse("this morning").window).toMatchObject({ from: ist(2026, 12, 2, 5), to: ist(2026, 12, 2, 12) });
     expect(parse("what was I doing at 10am").window?.from).toBe(ist(2026, 12, 2, 9, 15));
   });
+
+  it("parses noon, midday and midnight without leaking them into topics", () => {
+    const noon = parse("lunch at noon yesterday");
+    expect(noon.window).toMatchObject({ from: ist(2026, 12, 1, 11, 15), to: ist(2026, 12, 1, 12, 45) });
+    expect(noon.topics).toEqual(["lunch"]);
+    expect(parse("around midday on Monday").window).toMatchObject({ from: ist(2026, 11, 30, 11, 15), to: ist(2026, 11, 30, 12, 45) });
+    const mid = parse("where was I at midnight yesterday");
+    expect(mid.window).toMatchObject({ from: ist(2026, 11, 30, 23, 15), to: ist(2026, 12, 1, 0, 45) });
+    expect(mid.topics).toEqual([]);
+  });
 });
 
 describe("parseQuestion — weeks", () => {
@@ -132,7 +142,9 @@ describe("parseQuestion — places, people, topics and intent", () => {
     expect(q.asks).toBe("who");
     expect(q.topics).toEqual([]);
     expect(parse("Where did I go after class?").asks).toBe("where");
+    expect(parse("Which room was the presentation in?").asks).toBe("where");
     expect(parse("What time did the talk start?").asks).toBe("when");
+    expect(parse("Around what time did we meet?").asks).toBe("when");
   });
 
   it("leaves the window empty when no time is mentioned", () => {
