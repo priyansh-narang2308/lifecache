@@ -5,10 +5,12 @@ import { ClaimRow } from '@/components/event/claim-row';
 import { ConflictCard } from '@/components/event/conflict-card';
 import { Section } from '@/components/event/section';
 import { BackButton } from '@/components/nav/back-button';
+import { ShareButton } from '@/components/nav/share-button';
 import { StatusBarScrim } from '@/components/nav/status-bar-scrim';
 import { SourceTile } from '@/components/source-tile';
 import { Surface } from '@/components/surface';
 import { T } from '@/components/typography';
+import { formatEventReport } from '@/lib/report';
 import { useTimeline } from '@/lib/store';
 import { countOf, SOURCES } from '@/lib/sources';
 import { longDate } from '@/lib/timeline';
@@ -25,7 +27,7 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import * as React from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, Share, useWindowDimensions, View } from 'react-native';
 import Animated, {
   FadeInDown,
   useAnimatedRef,
@@ -112,7 +114,7 @@ export default function EventScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const t = useTokens();
-  const { graph, config } = useTimeline();
+  const { graph, config, dataset } = useTimeline();
   const scroll = useAnimatedRef<Animated.ScrollView>();
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
@@ -309,6 +311,20 @@ export default function EventScreen() {
       </Animated.ScrollView>
       <StatusBarScrim height={insets.top + 14} colour={t.background} scrollY={scrollY} />
       <BackButton />
+      <ShareButton
+        label="Share event report"
+        onPress={() => {
+          void Share.share({
+            title: event.title,
+            message: formatEventReport({
+              event,
+              graph,
+              config,
+              synthetic: dataset?.synthetic,
+            }),
+          });
+        }}
+      />
     </View>
   );
 }
