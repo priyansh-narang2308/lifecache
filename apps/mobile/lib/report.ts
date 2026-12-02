@@ -3,14 +3,35 @@ import {
   localClock,
   type Answer,
   type Claim,
+  type Contradiction,
   type EngineConfig,
   type ExperienceGraph,
   type LifeEvent,
   type Narration,
+  type Source,
 } from '@lifecache/engine';
 import { claimText } from './claim-text';
-import type { Brief } from './moments';
 import { longDate } from './timeline';
+
+export type ReportMoment =
+  | {
+      kind: 'claim';
+      at: number;
+      claim: Claim;
+      source?: Source;
+      tone: 'evidence' | 'inferred';
+    }
+  | {
+      kind: 'conflict';
+      at: number;
+      conflict: Contradiction;
+      title: string;
+      detail: string;
+    };
+
+export type ReportBrief = {
+  groups: { event: LifeEvent; placeName?: string; moments: ReportMoment[] }[];
+};
 
 const BAND_LABEL = {
   high: 'High confidence',
@@ -46,7 +67,7 @@ export function formatAnswerReport({
 }: {
   question: string;
   answer: Answer;
-  brief: Brief | null;
+  brief: ReportBrief | null;
   narration: Narration | null;
   graph: ExperienceGraph;
   config: EngineConfig;
