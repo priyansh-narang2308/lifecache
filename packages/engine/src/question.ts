@@ -69,7 +69,7 @@ const ORDINAL = "(?:st|nd|rd|th)?";
 
 /** Words that carry no topic in a question about your own day. */
 const FILLER = new Set(
-  "after again all also any anything around at before by can could day days doing done else ever everything get go going gone got had has have here into it just know like many much near not out over please same see show since some something spend spent stuff tell than then there these they thing things those through time today too up us was went which while will would yesterday ago week weeks weekend tonight morning afternoon evening night am pm noon".split(" "),
+  "after again all also any anything around at before by can could day days doing done else ever everything get go going gone got had has have here into it just know like many much near not out over please same see show since some something spend spent stuff tell than then there these they thing things those through time today too up us was went which while will would yesterday ago week weeks weekend tonight morning afternoon evening night am pm noon midday midnight".split(" "),
 );
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -217,8 +217,10 @@ export function parseQuestion(text: string, ctx: QuestionContext): ParsedQuestio
     return yearGuessed && start > today ? validDate(y - 1, m, d) : start;
   }
 
-  /** "10:30", "3pm", "at 10", "12 am" → milliseconds after local midnight. Bare 1–6 o'clock means afternoon. */
+  /** "10:30", "3pm", "at 10", "12 am", "noon", "midnight" → milliseconds after local midnight. Bare 1–6 o'clock means afternoon. */
   function clockTime(): number | undefined {
+    const named = take(/\b(?:at |around |about |by )?(noon|midday|midnight)\b/);
+    if (named) return named[1] === "midnight" ? 0 : 12 * HOUR;
     const m =
       take(/\b(?:at |around |about |by )?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/) ??
       take(/\b(?:at |around |about |by )?(\d{1,2}):(\d{2})\b/) ??
@@ -255,8 +257,8 @@ function count(word: string): number {
 
 function intent(text: string): ParsedQuestion["asks"] {
   const t = text.trim().toLowerCase();
-  if (/^(where|which place)\b/.test(t)) return "where";
-  if (/^(when|what time|how long|at what time)\b/.test(t)) return "when";
+  if (/^(where|which (?:place|room|hall|building|location))\b/.test(t)) return "where";
+  if (/^(when|what time|how long|(?:at|around|about) what time)\b/.test(t)) return "when";
   if (/^(who|with whom)\b/.test(t)) return "who";
   return "what";
 }
