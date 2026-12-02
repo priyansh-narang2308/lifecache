@@ -27,6 +27,9 @@ const GROUPS: string[][] = [
   ["trip", "travel", "outing", "visit", "tour"],
   ["shopping", "shop", "mall", "store", "bought", "buy"],
   ["photo", "picture", "pic", "selfie"],
+  ["screenshot", "screen"],
+  ["voice", "audio", "memo", "record", "recording", "transcript"],
+  ["document", "doc", "pdf", "file", "report"],
   ["message", "text", "chat", "whatsapp"],
   ["home", "house", "flat", "hostel"],
 ];

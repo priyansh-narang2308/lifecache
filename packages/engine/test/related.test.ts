@@ -13,6 +13,8 @@ describe("related words", () => {
     expect(builtinRelated("talk", vocabulary).map((m) => m.word)).toEqual(["presentation", "slides"]);
     expect(builtinRelated("eat", vocabulary)).toEqual([{ word: "canteen", weight: 0.6 }]);
     expect(builtinRelated("weather", vocabulary)).toEqual([]);
+    expect(builtinRelated("audio", ["voice", "recordings", "pdf"]).map((m) => m.word)).toEqual(["voice", "recordings"]);
+    expect(builtinRelated("file", ["document", "pdf", "canteen"]).map((m) => m.word)).toEqual(["document", "pdf"]);
   });
 
   it("combines sources, keeping each word's best weight", () => {
