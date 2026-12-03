@@ -11,10 +11,12 @@ export type Preferences = {
   haptics: boolean;
   /** The chime when the launch animation's cards meet. */
   sound: boolean;
+  /** Face ID, Touch ID or the phone's passcode before LifeCache opens. */
+  appLock: boolean;
 };
 
 const KEY = 'lifecache.preferences.v1';
-const DEFAULTS: Preferences = { haptics: true, sound: true };
+const DEFAULTS: Preferences = { haptics: true, sound: true, appLock: false };
 
 function load(): Preferences {
   try {

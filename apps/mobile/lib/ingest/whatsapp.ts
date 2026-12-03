@@ -6,11 +6,28 @@ import type { Adapter } from './types';
 /** An import keeps this much history; older messages would slow every rebuild for little gain. */
 const IMPORT_DAYS = 90;
 const DAY = 86_400_000;
+/** Larger files are refused: a real chat export is a few MB, and everything is read into memory. */
+const MAX_FILE_BYTES = 200 * 1024 * 1024;
+const MAX_CHAT_BYTES = 50 * 1024 * 1024;
 
 /** The chat text: the file itself, or the .txt inside a zipped export (with or without media). */
 async function chatText(file: File, name: string): Promise<string> {
-  if (!/\.zip$/i.test(name)) return file.text();
-  const entries = unzipSync(await file.bytes(), { filter: (f) => /\.txt$/i.test(f.name) });
+  if ((file.size ?? 0) > MAX_FILE_BYTES) throw new Error(`${name} is too large to import.`);
+  if (!/\.zip$/i.test(name)) {
+    if ((file.size ?? 0) > MAX_CHAT_BYTES) throw new Error(`${name} is too large to import.`);
+    return file.text();
+  }
+  let tooBig = false;
+  const entries = unzipSync(await file.bytes(), {
+    filter: (f) => {
+      if (!/\.txt$/i.test(f.name)) return false;
+      if (f.originalSize <= MAX_CHAT_BYTES) return true;
+      tooBig = true;
+      return false;
+    },
+  });
+  if (tooBig && !Object.keys(entries).length)
+    throw new Error(`The chat in ${name} is too large to import.`);
   const text = Object.values(entries)[0];
   if (!text) throw new Error(`${name} has no chat in it. Export the chat again from WhatsApp.`);
   return strFromU8(text);

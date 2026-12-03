@@ -24,7 +24,8 @@
         "backgroundColor": "#0E0E10",
         "monochromeImage": "./assets/images/adaptive-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false
     },
     "web": {
       "bundler": "metro",
@@ -73,7 +74,9 @@
           "photosPermission": "LifeCache reads when and where your photos and screenshots were taken to rebuild your days. Nothing leaves this phone.",
           "savePhotosPermission": false,
           "isAccessMediaLocationEnabled": true,
-          "granularPermissions": ["photo"]
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ],
       [
@@ -88,6 +91,13 @@
         {
           "calendarPermission": "LifeCache compares what you planned with what your phone saw, to rebuild your days. Your calendar stays on this phone.",
           "remindersPermission": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "LifeCache uses Face ID to unlock your reconstructed days."
         }
       ]
     ],

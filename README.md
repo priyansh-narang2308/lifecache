@@ -1,94 +1,325 @@
+<div align="center">
+
+<img src="apps/mobile/assets/images/icon.png" width="96" alt="LifeCache app icon" />
+
 # LifeCache
 
 **Your phone remembers. LifeCache shows how.**
 
-LifeCache rebuilds what happened in your day from the scattered data already on your phone
-(photos, screenshots, voice notes, messages, calendar, location, app usage) and answers
-questions like *"What happened at my presentation last Thursday?"* with a timeline that shows
-its work. Every step is backed by a record you can open; every guess is labelled as a guess;
-every conflict between records is pointed out. Nothing leaves the phone.
+An on-device engine that rebuilds what happened in your day from the data already on your phone,
+and answers questions about it with a timeline that cites its evidence.
 
-Built for SpectoV National Hackathon 2026 · App Development · **SNH-AD-05: Personal
-Experience Reconstruction Engine**.
+SpectoV National Hackathon 2026 · App Development · **SNH-AD-05: Personal Experience Reconstruction Engine**
 
-## What it does
+[Demo video](#demo-video) · [How it works](#how-it-works) · [Accuracy](#accuracy) · [Install the APK](https://github.com/priyansh-narang2308/lifecache/releases/latest) · [Run it](#run-it)
 
-- **Ask in plain words.** "Where was I last Thursday afternoon?", "Did lunch with Rohan &
-  Aditi happen?" LifeCache finds the events, and an account is written where every sentence
-  links to the records behind it.
-- **Evidence, inference, conflict.** Solid cards are what a record directly shows. Dashed
-  violet cards are worked out by a named rule ("probably arrived around 09:55"). Amber cards
-  are where records disagree ("Calendar says Room 204; the photos and GPS say Seminar Hall B").
-  You can settle a conflict and the timeline follows your answer.
-- **Days.** A timeline for each day, with a map of where you went and how.
-- **Sources.** Photos and screenshots (text read on the phone), calendar, LifeCache's own
-  location log, voice notes (transcribed on the phone), WhatsApp and Google Timeline
-  exports, documents, and on Android app usage and notifications.
-- **Privacy you can check.** The database is encrypted (SQLCipher, key in the Keychain or
-  Keystore). The Privacy tab counts every network request the app makes (none), shows what
-  is stored, and deletes everything in one tap.
-- **A demo day** (synthetic, clearly labelled) to try it without your own data.
+</div>
 
-## How accurate is it?
+<br />
 
-Measured on 60 simulated days with a known truth (presentation days, class days and trips,
-with wrong rooms, late starts, GPS dead zones and a dead phone mixed in):
+<p align="center">
+  <img src="docs/images/hero.png" alt="LifeCache: the Ask screen, a cited answer, a conflict between the calendar and the phone, and the reconstructed day" width="100%" />
+</p>
 
-| | LifeCache | Stay-point baseline | Trusting the calendar |
-| --- | --- | --- | --- |
-| Events found (F1) | **97%** | 75% | 33% |
-| Right place | **100%** | 97% | 46% |
-| Evidence on the right event | **97%** | 81% | 30% |
-| Planted conflicts caught | **100%** (no false alarms) | 0% | 0% |
+---
 
-Confidence is calibrated: Brier score 0.010 on 30 held-out days against 0.026 for a constant
-guess. All 2,604 sentences of 566 written answers pass the citation check. These are simulated
-days with perfect text reading and named places; accuracy on a real phone will be lower.
-Details: [docs/benchmark.md](docs/benchmark.md).
+## Demo video
+
+<!-- Replace YOUR_VIDEO_ID with the YouTube video id once the video is uploaded. -->
+<p align="center">
+  <a href="https://youtu.be/YOUR_VIDEO_ID" title="Watch the LifeCache demo on YouTube">
+    <img src="docs/images/demo-thumbnail.png" alt="Watch the LifeCache demo (4:26)" width="80%" />
+  </a>
+</p>
+
+<p align="center"><a href="https://youtu.be/YOUR_VIDEO_ID"><b>Watch the 4-minute demo on YouTube</b></a></p>
+
+---
+
+## The problem
+
+Think back to an ordinary day last week. Where were you at ten in the morning? Who was there? What
+was said?
+
+The answers exist, but they are spread across a photo in one app, a voice note in another, a
+calendar invite, a few location points and a message in a group chat. No single app can tell you
+what happened. When an AI summary tries, you can't tell which parts are facts and which are guesses.
+
+## What LifeCache does
+
+LifeCache reads those pieces on the phone, rebuilds the day as a set of events, and answers
+questions in plain words. Every sentence it writes is linked to the records behind it, and every
+statement is marked as one of three kinds:
+
+| | Meaning | Example |
+| --- | --- | --- |
+| **Evidence** | A record directly shows it | "At 10:15 you recorded a voice note" |
+| **Inference** | Worked out by a named rule, with a confidence score | "You probably stayed: location data stopped for 34 minutes, but the phone was in use" |
+| **Conflict** | Two records disagree; both sides are shown and you settle it | "The calendar says Room 204; the GPS and your notes say Seminar Hall B, 340 m away" |
+
+Everything runs on the phone: there is no server and no account, and the database is encrypted.
+
+## Screens
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/images/screen-ask.png" alt="Ask screen" /></td>
+    <td align="center" width="25%"><img src="docs/images/screen-answer.png" alt="Cited answer" /></td>
+    <td align="center" width="25%"><img src="docs/images/screen-evidence.png" alt="Evidence trail" /></td>
+    <td align="center" width="25%"><img src="docs/images/screen-conflict.png" alt="Conflict" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Ask</b><br /><sub>Questions in plain words, with suggested ones</sub></td>
+    <td align="center"><b>Answer</b><br /><sub>Every sentence carries numbered citations</sub></td>
+    <td align="center"><b>Evidence trail</b><br /><sub>The records behind each citation, in order</sub></td>
+    <td align="center"><b>Conflict</b><br /><sub>Both sides, their evidence, and your call</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/screen-days.png" alt="Days timeline" /></td>
+    <td align="center"><img src="docs/images/screen-sources.png" alt="Sources" /></td>
+    <td align="center"><img src="docs/images/screen-privacy.png" alt="Privacy" /></td>
+    <td align="center"><img src="docs/images/screen-onboarding.png" alt="Onboarding" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Days</b><br /><sub>The reconstructed day, with a map drawn on the phone</sub></td>
+    <td align="center"><b>Sources</b><br /><sub>Each source connected one permission at a time</sub></td>
+    <td align="center"><b>Privacy</b><br /><sub>Network requests counted live: zero bytes sent</sub></td>
+    <td align="center"><b>Onboarding</b><br /><sub>Three cards, then a synthetic demo day to try</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots from the iOS simulator with the built-in demo day, a synthetic Thursday for a student called Raj. No real personal data is shown.</sub>
+
+## Features
+
+- **Ask in plain words.** "What happened at my presentation last Thursday?", "Where was I last
+  Thursday afternoon?", "Did lunch with Rohan & Aditi happen?" The question is read as a time
+  window, people, places and a topic.
+- **Cited answers.** Tap a number to open the record behind a sentence. Violet numbers are
+  inferences; tap one to see the rule and its confidence.
+- **Conflicts you can settle.** Wrong room, late start, a plan that didn't happen, a forwarded
+  photo with the wrong time. Your answer is saved and the timeline follows it; the records
+  themselves are never changed.
+- **A timeline for every day,** with stays, journeys and a route map drawn from coordinates on the
+  phone, without a map service.
+- **Nine sources:** photos and screenshots (text read on the phone), calendar, LifeCache's own
+  location log, voice notes (transcribed on the phone), WhatsApp exports, Google Timeline exports,
+  documents, and on Android app usage and notifications.
+- **Privacy you can check.** A SQLCipher-encrypted database with its key in the Keychain or
+  Keystore, a live count of every network request the app makes, and one-tap deletion of
+  everything.
 
 ## How it works
 
-A pure-TypeScript engine (`packages/engine`) turns records into an *experience graph*:
-a hidden Markov model splits the day into stays and moves, events get claims labelled
-evidence or inference, rules find conflicts, and each rule's confidence is calibrated.
-Questions are parsed into a time window, people, places and a topic; answers are written by
-templates or by Apple Intelligence, and every sentence is checked against the claims it
-cites before it is shown. Diagrams: [docs/architecture.md](docs/architecture.md).
+### System architecture
+
+```mermaid
+flowchart TB
+  subgraph Phone["On the phone"]
+    direction TB
+
+    subgraph Sources["Sources"]
+      direction LR
+      P[Photos and screenshots]
+      C[Calendar]
+      L[Location log]
+      V[Voice notes]
+      W[WhatsApp export]
+      G[Google Timeline]
+      D[Documents]
+      A["App usage and notifications (Android)"]
+    end
+
+    subgraph Models["On-device models"]
+      direction LR
+      OCR["Text recognition<br/>Apple Vision · ML Kit"]
+      STT["Speech to text<br/>Apple Speech · Android"]
+      EMB["Related words<br/>Apple NaturalLanguage"]
+      LLM["Answer writing<br/>Apple Intelligence"]
+    end
+
+    DB[("Encrypted database<br/>SQLite + SQLCipher<br/>key in Keychain / Keystore")]
+
+    subgraph Engine["Reconstruction engine · pure TypeScript"]
+      direction TB
+      R[reconstruct] --> Graph["Experience graph<br/>events · claims · conflicts"]
+      Q[parseQuestion] --> AQ[answerQuestion]
+      Graph --> AQ
+      AQ --> N[narrate]
+      N --> VN[validateNarration]
+    end
+
+    UI["App<br/>Ask · Days · Sources · Privacy"]
+  end
+
+  Sources -->|records| DB
+  OCR -.-> P
+  STT -.-> V
+  DB --> R
+  Graph -->|cached| DB
+  UI -->|question| Q
+  EMB -.-> AQ
+  LLM -.->|draft| N
+  VN -->|cited answer| UI
+  Graph --> UI
+```
+
+Solid arrows carry data. Dotted arrows are optional on-device models: when one isn't available
+(an older phone, or Expo Go), the engine's own rules take over, with built-in word groups for
+related words and template sentences for answers.
+
+### The reconstruction pipeline
+
+```mermaid
+flowchart LR
+  O[Raw records] --> F["Clean<br/>drop impossible GPS jumps"]
+  F --> S["Segment<br/>HMM: stays and moves"]
+  S --> E["Events<br/>stays, journeys, moments"]
+  E --> M["Match plans<br/>calendar vs. where you were"]
+  M --> CL["Claims<br/>evidence or inference"]
+  CL --> CO["Conflicts<br/>rules find disagreements"]
+  CO --> CA["Confidence<br/>Platt-calibrated per rule"]
+  CA --> U["Your answers<br/>applied on top"]
+  U --> GR[(Experience graph)]
+```
+
+1. **Clean.** Location readings that jump implausibly are dropped, and the drop is recorded.
+2. **Segment.** A hidden Markov model over location readings and geotagged photos splits the day
+   into stays and moves.
+3. **Events.** Stays and journeys become events; photos, messages and voice notes attach to the
+   event they happened in.
+4. **Match plans.** Calendar entries are matched to stays. A plan nobody turned up to stays a plan.
+5. **Claims.** Every statement about an event is a claim, labelled evidence or inference, with
+   the records it rests on.
+6. **Conflicts.** Explicit rules find where records disagree.
+7. **Confidence.** Each rule's scores are calibrated on simulated days, so "80% sure" is right
+   about 80% of the time.
+8. **Your answers.** When you settle a conflict, the timeline follows your answer.
+
+### Answering a question
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor You
+  participant App
+  participant Parser as parseQuestion
+  participant Engine as answerQuestion
+  participant Writer as narrate
+  participant Check as validateNarration
+
+  You->>App: "What happened at my presentation last Thursday?"
+  App->>Parser: question text
+  Parser-->>App: Thursday 26 Nov · topic "presentation"
+  App->>Engine: time window, people, places, topic
+  Engine-->>App: matching events and their numbered claims
+  App->>Writer: claims only
+  Writer-->>App: draft account, each sentence citing claims
+  App->>Check: draft + claims
+  alt every sentence checks out
+    Check-->>App: approved
+  else any sentence fails
+    Check-->>App: rejected, use the template account
+  end
+  App-->>You: cited answer, conflicts and evidence
+```
+
+The writer only ever sees the numbered claims, never the raw data. The checker compares every
+sentence against the claims it cites: times, places, people and quotes must match, and guesses
+must say they are guesses. If one sentence fails, the whole draft is replaced by the template
+account, so an answer can never state something the evidence doesn't support.
+
+### Privacy model
+
+```mermaid
+flowchart LR
+  subgraph Device["The phone"]
+    SRC[Your data] --> APP[LifeCache]
+    APP <--> ENC[("SQLCipher database<br/>AES-256")]
+    KEY["Key in Keychain / Keystore<br/>this device only"] --> ENC
+    APP --> NET["Network watch<br/>counts every request"]
+  end
+  NET -. "0 requests" .-x CLOUD[Any server]
+```
+
+- There is no account, no analytics and no server. The Privacy tab counts every fetch, XHR and
+  WebSocket the app's code opens, and shows the total.
+- The database key is 32 random bytes created on first launch and stored with
+  `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`, so it never leaves the device or its backups.
+- Original files are never copied or changed: LifeCache keeps only what it needs, such as a
+  photo's time and place or a document's title and date.
+
+## Accuracy
+
+Measured on 60 simulated days with a known ground truth: presentation days, class days and trips,
+with wrong rooms, late starts, GPS dead zones and a dead phone mixed in.
+
+| Metric | LifeCache | Stay-point baseline | Trusting the calendar |
+| --- | :---: | :---: | :---: |
+| Events found (F1) | **97%** | 75% | 33% |
+| Right place | **100%** | 97% | 46% |
+| Evidence on the right event | **97%** | 81% | 30% |
+| Planted conflicts caught | **100%**, no false alarms | 0% | 0% |
+
+- **Calibrated confidence:** Brier score 0.010 on 30 held-out days, against 0.026 for a constant
+  guess.
+- **Grounded writing:** all 2,604 sentences in 566 written answers pass the citation check.
+- **Speed:** the demo day (37 pieces of evidence, 76 location readings) is rebuilt on the phone in
+  about 21 ms.
+
+These are simulated days with perfect text reading and named places, so accuracy on a real phone
+will be lower. Method and full results: [docs/benchmark.md](docs/benchmark.md).
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| App | Expo SDK 57, React Native 0.86, Expo Router, NativeWind, Reanimated |
+| Engine | Pure TypeScript, no platform code, 96 unit tests |
+| Storage | SQLite with SQLCipher via `expo-sqlite`, key in `expo-secure-store` |
+| On-device models | Apple Vision, Speech, NaturalLanguage and Apple Intelligence on iOS; ML Kit and the Android speech recogniser on Android |
+| Native modules | Swift and Kotlin: `lifecache-ocr`, `lifecache-ai`, `lifecache-android` |
+| Testing | LifeSim (simulated days with a known truth) and an accuracy benchmark against two baselines |
 
 ## Run it
 
-Tested with Node 26, pnpm 11 and Xcode 27 (the iOS development build needs Xcode 26.2 or later).
+### Android: install the APK
+
+Download `LifeCache.apk` from the [latest release](https://github.com/priyansh-narang2308/lifecache/releases/latest)
+and open it on an Android phone. The step-by-step guide is in [docs/install-android.md](docs/install-android.md).
+
+### From source
+
+Requires Node 26, pnpm 11 and, for iOS, Xcode 26.2 or later.
 
 ```bash
 pnpm install
 cd apps/mobile
-pnpm start --go     # Expo Go: everything except the on-device models and encryption
-pnpm ios            # Development build on the iOS simulator, with the native modules
+pnpm ios            # development build on the iOS simulator, with the native modules
+pnpm start --go     # or Expo Go: everything except the on-device models and encryption
 ```
 
-Then tap **Get started → Try the demo day**, or load it from Sources.
+Then tap **Get started → Try the demo day**, or load it from the Sources tab.
 
-Android: an install guide and the APK are in [docs/install-android.md](docs/install-android.md).
-
-## Checks
+### Tests and benchmark
 
 ```bash
-pnpm test                                          # engine (96), LifeSim (22) and benchmark (23) tests
-pnpm gen --count 60 --seed 2000 --out demo-packs/bench   # the 60 simulated days (about 30 MB, not committed)
-pnpm bench --packs demo-packs/bench                # the accuracy benchmark
+pnpm test                                                  # engine, LifeSim and benchmark tests
+pnpm gen --count 60 --seed 2000 --out demo-packs/bench     # generate the 60 simulated days
+pnpm bench --packs demo-packs/bench                        # run the accuracy benchmark
 cd apps/mobile && pnpm typecheck
 ```
 
 ## Repository
 
-| Path | What |
+| Path | Contents |
 | --- | --- |
-| `apps/mobile` | The Expo / React Native app and its native modules |
-| `packages/engine` | The reconstruction engine (pure TypeScript) |
-| `tools/lifesim` | Generator for simulated days with a known truth |
-| `tools/bench` | Accuracy benchmark against the truth and two baselines |
-| `docs` | [PRD](docs/PRD.md), [design brief](docs/design-brief.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [roadmap](docs/roadmap.md) |
-| `research` | Problem research, engine design, feasibility, phone validation plan |
+| [`apps/mobile`](apps/mobile) | The Expo / React Native app: screens, components, sources and native modules |
+| [`packages/engine`](packages/engine) | The reconstruction engine |
+| [`tools/lifesim`](tools/lifesim) | Generator for simulated days with a known truth |
+| [`tools/bench`](tools/bench) | Accuracy benchmark against the truth and two baselines |
+| [`docs`](docs) | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md) |
+| [`research`](research) | Problem research, engine design and feasibility notes |
 
 ## Disclosure
 

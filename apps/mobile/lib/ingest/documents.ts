@@ -6,6 +6,10 @@ import type { Adapter, PickedFile } from './types';
 
 /** How much of a text file is kept for search. */
 const TEXT_CHARS = 2_000;
+/** Files above this are kept by name and date only, never read into memory. */
+const MAX_READ_BYTES = 50 * 1024 * 1024;
+/** docProps/core.xml is a few KB; anything bigger is not a real Office file. */
+const MAX_CORE_BYTES = 1024 * 1024;
 
 type Facts = { title?: string; modified?: number; text?: string };
 
@@ -25,9 +29,9 @@ async function pdfFacts(bytes: Uint8Array): Promise<Facts> {
 
 /** Word, PowerPoint and Excel files keep their title and dates in docProps/core.xml. */
 function officeFacts(bytes: Uint8Array): Facts {
-  const core = unzipSync(bytes, { filter: (f) => f.name === 'docProps/core.xml' })[
-    'docProps/core.xml'
-  ];
+  const core = unzipSync(bytes, {
+    filter: (f) => f.name === 'docProps/core.xml' && f.originalSize <= MAX_CORE_BYTES,
+  })['docProps/core.xml'];
   if (!core) return {};
   const xml = strFromU8(core);
   const tag = (name: string) =>
@@ -50,6 +54,7 @@ function textFacts(text: string): Facts {
 async function facts(picked: PickedFile): Promise<Facts> {
   const file = new File(picked.uri);
   const extension = picked.name.split('.').pop()?.toLowerCase() ?? '';
+  if ((file.size ?? 0) > MAX_READ_BYTES) return {};
   try {
     if (extension === 'pdf') return await pdfFacts(await file.bytes());
     if (['docx', 'pptx', 'xlsx'].includes(extension)) return officeFacts(await file.bytes());
