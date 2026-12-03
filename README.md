@@ -113,56 +113,7 @@ Everything runs on the phone: there is no server and no account, and the databas
 
 ### System architecture
 
-```mermaid
-flowchart TB
-  subgraph Phone["On the phone"]
-    direction TB
-
-    subgraph Sources["Sources"]
-      direction LR
-      P[Photos and screenshots]
-      C[Calendar]
-      L[Location log]
-      V[Voice notes]
-      W[WhatsApp export]
-      G[Google Timeline]
-      D[Documents]
-      A["App usage and notifications (Android)"]
-    end
-
-    subgraph Models["On-device models"]
-      direction LR
-      OCR["Text recognition<br/>Apple Vision · ML Kit"]
-      STT["Speech to text<br/>Apple Speech · Android"]
-      EMB["Related words<br/>Apple NaturalLanguage"]
-      LLM["Answer writing<br/>Apple Intelligence"]
-    end
-
-    DB[("Encrypted database<br/>SQLite + SQLCipher<br/>key in Keychain / Keystore")]
-
-    subgraph Engine["Reconstruction engine · pure TypeScript"]
-      direction TB
-      R[reconstruct] --> Graph["Experience graph<br/>events · claims · conflicts"]
-      Q[parseQuestion] --> AQ[answerQuestion]
-      Graph --> AQ
-      AQ --> N[narrate]
-      N --> VN[validateNarration]
-    end
-
-    UI["App<br/>Ask · Days · Sources · Privacy"]
-  end
-
-  Sources -->|records| DB
-  OCR -.-> P
-  STT -.-> V
-  DB --> R
-  Graph -->|cached| DB
-  UI -->|question| Q
-  EMB -.-> AQ
-  LLM -.->|draft| N
-  VN -->|cited answer| UI
-  Graph --> UI
-```
+<p align="center"><img src="docs/images/diagram-architecture.png" alt="LifeCache system architecture: sources, on-device models, encrypted database, reconstruction engine and app" width="100%" /></p>
 
 Solid arrows carry data. Dotted arrows are optional on-device models: when one isn't available
 (an older phone, or Expo Go), the engine's own rules take over, with built-in word groups for
@@ -170,18 +121,7 @@ related words and template sentences for answers.
 
 ### The reconstruction pipeline
 
-```mermaid
-flowchart LR
-  O[Raw records] --> F["Clean<br/>drop impossible GPS jumps"]
-  F --> S["Segment<br/>HMM: stays and moves"]
-  S --> E["Events<br/>stays, journeys, moments"]
-  E --> M["Match plans<br/>calendar vs. where you were"]
-  M --> CL["Claims<br/>evidence or inference"]
-  CL --> CO["Conflicts<br/>rules find disagreements"]
-  CO --> CA["Confidence<br/>Platt-calibrated per rule"]
-  CA --> U["Your answers<br/>applied on top"]
-  U --> GR[(Experience graph)]
-```
+<p align="center"><img src="docs/images/diagram-pipeline.png" alt="The reconstruction pipeline: clean, segment, events, match plans, claims, conflicts, confidence, your answers" width="100%" /></p>
 
 1. **Clean.** Location readings that jump implausibly are dropped, and the drop is recorded.
 2. **Segment.** A hidden Markov model over location readings and geotagged photos splits the day
@@ -198,31 +138,7 @@ flowchart LR
 
 ### Answering a question
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor You
-  participant App
-  participant Parser as parseQuestion
-  participant Engine as answerQuestion
-  participant Writer as narrate
-  participant Check as validateNarration
-
-  You->>App: "What happened at my presentation last Thursday?"
-  App->>Parser: question text
-  Parser-->>App: Thursday 26 Nov · topic "presentation"
-  App->>Engine: time window, people, places, topic
-  Engine-->>App: matching events and their numbered claims
-  App->>Writer: claims only
-  Writer-->>App: draft account, each sentence citing claims
-  App->>Check: draft + claims
-  alt every sentence checks out
-    Check-->>App: approved
-  else any sentence fails
-    Check-->>App: rejected, use the template account
-  end
-  App-->>You: cited answer, conflicts and evidence
-```
+<p align="center"><img src="docs/images/diagram-answer.png" alt="Answering a question: parse, find events, write from claims, check every sentence" width="100%" /></p>
 
 The writer only ever sees the numbered claims, never the raw data. The checker compares every
 sentence against the claims it cites: times, places, people and quotes must match, and guesses
@@ -231,16 +147,7 @@ account, so an answer can never state something the evidence doesn't support.
 
 ### Privacy model
 
-```mermaid
-flowchart LR
-  subgraph Device["The phone"]
-    SRC[Your data] --> APP[LifeCache]
-    APP <--> ENC[("SQLCipher database<br/>AES-256")]
-    KEY["Key in Keychain / Keystore<br/>this device only"] --> ENC
-    APP --> NET["Network watch<br/>counts every request"]
-  end
-  NET -. "0 requests" .-x CLOUD[Any server]
-```
+<p align="center"><img src="docs/images/diagram-privacy.png" alt="Privacy model: everything stays on the phone, encrypted, with zero network requests" width="100%" /></p>
 
 - There is no account, no analytics and no server. The Privacy tab counts every fetch, XHR and
   WebSocket the app's code opens, and shows the total.
