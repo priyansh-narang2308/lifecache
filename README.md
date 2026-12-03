@@ -321,7 +321,3 @@ cd apps/mobile && pnpm typecheck
 | [`docs`](docs) | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md) |
 | [`research`](research) | Problem research, engine design and feasibility notes |
 
-## Disclosure
-
-Third-party software, on-device models, fonts and AI assistance (this project was built with
-Claude Code) are listed in [docs/disclosure.md](docs/disclosure.md).
