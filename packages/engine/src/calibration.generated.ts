@@ -34,7 +34,7 @@ export const FITTED: { fittedOn: string[]; generatedAt: string; rules: Record<st
     "trip-day-seed-2050",
     "trip-day-seed-2056"
   ],
-  "generatedAt": "2026-10-12T19:17:35.625Z",
+  "generatedAt": "2026-12-04T05:37:54.511Z",
   "rules": {
     "place-model": {
       "a": 1.6829,
@@ -42,9 +42,9 @@ export const FITTED: { fittedOn: string[]; generatedAt: string; rules: Record<st
       "n": 180
     },
     "stay-boundary": {
-      "a": 2.9604,
-      "b": -0.2876,
-      "n": 300
+      "a": 2.9382,
+      "b": -0.2526,
+      "n": 299
     }
   }
 };
