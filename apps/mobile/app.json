@@ -7,9 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "lifecache",
     "userInterfaceStyle": "dark",
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.priyanshnarang.lifecache",
@@ -74,9 +72,7 @@
           "photosPermission": "LifeCache reads when and where your photos and screenshots were taken to rebuild your days. Nothing leaves this phone.",
           "savePhotosPermission": false,
           "isAccessMediaLocationEnabled": true,
-          "granularPermissions": [
-            "photo"
-          ]
+          "granularPermissions": ["photo"]
         }
       ],
       [
