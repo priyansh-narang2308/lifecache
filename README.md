@@ -25,7 +25,6 @@ SpectoV National Hackathon 2026 · App Development · **SNH-AD-05: Personal Expe
 
 ## Demo video
 
-<!-- Replace YOUR_VIDEO_ID with the YouTube video id once the video is uploaded. -->
 <p align="center">
   <a href="https://youtu.be/zA7vT45ZlLo" title="Watch the LifeCache demo on YouTube">
     <img src="docs/images/demo-thumbnail.png" alt="Watch the LifeCache demo (4:26)" width="80%" />
@@ -190,7 +189,7 @@ will be lower. Method and full results: [docs/benchmark.md](docs/benchmark.md).
 | Layer            | Technology                                                                                                               |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | App              | Expo SDK 57, React Native 0.86, Expo Router, NativeWind, Reanimated                                                      |
-| Engine           | Pure TypeScript, no platform code, 96 unit tests                                                                         |
+| Engine           | Pure TypeScript, no platform code, 102 unit tests                                                                        |
 | Storage          | SQLite with SQLCipher via `expo-sqlite`, key in `expo-secure-store`                                                      |
 | On-device models | Apple Vision, Speech, NaturalLanguage and Apple Intelligence on iOS; ML Kit and the Android speech recogniser on Android |
 | Native modules   | Swift and Kotlin: `lifecache-ocr`, `lifecache-ai`, `lifecache-android`                                                   |
@@ -227,11 +226,11 @@ cd apps/mobile && pnpm typecheck
 
 ## Repository
 
-| Path                                 | Contents                                                                                                                                                   |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`apps/mobile`](apps/mobile)         | The Expo / React Native app: screens, components, sources and native modules                                                                               |
-| [`packages/engine`](packages/engine) | The reconstruction engine                                                                                                                                  |
-| [`tools/lifesim`](tools/lifesim)     | Generator for simulated days with a known truth                                                                                                            |
-| [`tools/bench`](tools/bench)         | Accuracy benchmark against the truth and two baselines                                                                                                     |
-| [`docs`](docs)                       | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md) |
-| [`research`](research)               | Problem research, engine design and feasibility notes                                                                                                      |
+| Path                                 | Contents                                                                                                                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`apps/mobile`](apps/mobile)         | The Expo / React Native app: screens, components, sources and native modules                                                                                                                 |
+| [`packages/engine`](packages/engine) | The reconstruction engine                                                                                                                                                                    |
+| [`tools/lifesim`](tools/lifesim)     | Generator for simulated days with a known truth                                                                                                                                              |
+| [`tools/bench`](tools/bench)         | Accuracy benchmark against the truth and two baselines                                                                                                                                       |
+| [`docs`](docs)                       | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md), [disclosure](docs/disclosure.md) |
+| [`research`](research)               | Problem research, engine design and feasibility notes                                                                                                                                        |
