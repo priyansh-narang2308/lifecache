@@ -234,3 +234,7 @@ cd apps/mobile && pnpm typecheck
 | [`tools/bench`](tools/bench)         | Accuracy benchmark against the truth and two baselines                                                                                                                                       |
 | [`docs`](docs)                       | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md), [disclosure](docs/disclosure.md) |
 | [`research`](research)               | Problem research, engine design and feasibility notes                                                                                                                                        |
+
+## Disclosure
+
+Third-party libraries, on-device models, synthetic demo data and AI-assisted development are listed in [docs/disclosure.md](docs/disclosure.md).
