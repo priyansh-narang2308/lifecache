@@ -95,5 +95,5 @@ Status: ✅ done · 🔜 next · ⬜ to do
 | --- | ---------------------------------------------------------------------- | ------ |
 | T37 | README, architecture diagram, third-party and AI-assistance disclosure | ✅     |
 | T38 | Demo video (≈4 min), uploaded to YouTube | ✅     |
-| T39 | Release APK + install guide for judges                                 | 🔜 `v1.0.0` APK published on Dec 1; rebuild pending for Dec 2–4 changes |
+| T39 | Release APK + install guide for judges                                 | ✅ `v1.0.0` APK rebuilt from `b76426c` and uploaded |
 | T40 | Final check against the official rules and submission form             | 🔜 rules audited; ready to submit |
