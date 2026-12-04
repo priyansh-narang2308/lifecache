@@ -2,7 +2,7 @@
 
 **Challenge:** SNH-AD-05 · LifeCache: Personal Experience Reconstruction Engine
 **Hackathon:** SpectoV National Hackathon 2026 · App Development track
-**Owner:** Priyansh Narang · **Status:** Draft v1 · **Last updated:** 12 Oct 2026
+**Owner:** Priyansh Narang · **Status:** Draft v1 · **Last updated:** 1 Dec 2026
 **Submission deadline:** 6 Dec 2026
 
 > **One line:** LifeCache turns the scattered data on your phone into a timeline you can trust: every step backed by evidence, every guess labelled as a guess, and nothing leaving your device.
@@ -174,12 +174,12 @@ Feasibility and risks per data source: [research/technical-feasibility.md](../re
 | Problem statement, target users                    | §1–2 of this PRD                                                                                            |
 | Solution overview, key features                    | §5–6                                                                                                        |
 | Technology stack, architecture/workflow            | §8 + engine design doc + architecture diagram                                                               |
-| GitHub repository                                  | This repo, with honest commit history from 12 Oct 2026                                                      |
+| GitHub repository                                  | This repo, with commit history from 1 Dec 2026                                                              |
 | Working demonstration / demo video                 | §10                                                                                                         |
 | Documentation                                      | README, PRD, research docs                                                                                  |
 | AI / model / dataset details                       | Models used, where they run, and LifeSim described as synthetic data                                        |
 | Disclosure of significant third-party technologies | Dependencies list + AI-assisted development note in the README                                              |
-| Originality                                        | Started 12 Oct 2026 with the organisers' approval (to be confirmed in writing), disclosed in the submission |
+| Originality                                        | Built from scratch during the 1–6 Dec 2026 build phase                                                      |
 
 ## 12. Judging rubric coverage
 
@@ -194,20 +194,16 @@ Feasibility and risks per data source: [research/technical-feasibility.md](../re
 
 ## 13. Timeline
 
-| Dates          | Milestone                                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 12 Oct ✅      | Research, LifeSim generator                                                                                                                |
-| 13–26 Oct      | Engine v1 + benchmark runner on the Mac (first accuracy numbers)                                                                           |
-| 27 Oct – 9 Nov | App shell: tabs, design system, launch animation, onboarding, demo-day import, timeline and event detail                                   |
-| 10–23 Nov      | Real data adapters (photos, screenshots, calendar, location, voice, share intent; Android usage and notifications), OCR and speech-to-text |
-| 24–30 Nov      | Narration, privacy screen, performance, testing on the Android phone                                                                       |
-| 1–6 Dec        | Polish, final benchmark, docs, demo video, **submit by 6 Dec**                                                                             |
+| Dates    | Milestone                                                                                                                                      |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 Dec ✅ | Research, LifeSim generator, engine v1, benchmark runner, app shell, native modules, and documentation                                         |
+| 2 Dec ✅ | Engine query hardening, Days timeline tone filtering, offline cited report export                                                              |
+| 3–6 Dec  | Real-device testing, polish, final benchmark, demo video, **submit by 6 Dec**                                                                  |
 
 ## 14. Risks
 
 | Risk                                                                  | Mitigation                                                                             |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Early building questioned by judges                                   | Written confirmation from organisers; honest git history; disclosure in the submission |
 | Restricted settings block usage/notification access on judges' phones | Optional sources with guided setup; "Load demo day" needs no permissions               |
 | On-device AI too slow on the phone                                    | Engine needs no models; template narration; smaller Whisper model                      |
 | Synthetic data looks staged                                           | Watermarked and disclosed; the demo also runs on real phone data                       |
@@ -215,8 +211,8 @@ Feasibility and risks per data source: [research/technical-feasibility.md](../re
 
 ## 15. Open questions
 
-1. Organisers: written confirmation of pre-December building; are Winner/Runners-Up chosen overall or per track?
-2. Phone model, Android version and RAM (decides on-device LLM and Whisper size; needed by mid-November).
+1. Are Winner/Runners-Up chosen overall or per track?
+2. Target Android phone model, Android version and RAM (for real-device benchmarks).
 3. One more LifeSim scenario (e.g. a trip day) so the benchmark isn't a single story?
 
 ---

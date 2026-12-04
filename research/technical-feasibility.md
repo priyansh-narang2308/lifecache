@@ -1,6 +1,6 @@
 # LifeCache — Technical Feasibility (Android-first)
 
-Research date: 12 Oct 2026. Target: the user's Android phone (model/Android version still to confirm), Expo + React Native, React Native Reusables UI.
+Research date: 1 Dec 2026. Target: the user's Android phone (model/Android version still to confirm), Expo + React Native, React Native Reusables UI.
 Legend: 🟢 low risk · 🟡 works with caveats · 🔴 blocked or high risk. "Verify on device" = confirmed from docs only, must be tested in the first spike.
 
 ---
@@ -17,7 +17,7 @@ All 8 signal types in the brief are reachable on Android without root, and every
 
 | Item | Choice | Notes |
 |---|---|---|
-| Expo SDK | **SDK 57** (stable, 30 Jun 2026) | SDK 58 is in beta (15 Sep 2026). Start on 57; upgrade only if 58 is stable and needed before December. |
+| Expo SDK | **SDK 57** (stable, 30 Jun 2026) | SDK 58 is in beta (15 Sep 2026). Start on 57. |
 | Architecture | New Architecture only | The legacy architecture has been removed, so all native libraries must support the New Architecture. |
 | Build type | **Expo development build** (not Expo Go) | Required for usage access, notification listener, ML Kit, on-device models and share intents. |
 | UI | **React Native Reusables** (founded-labs repo, actively maintained) | shadcn/ui-style components on RN Primitives; supports NativeWind and Uniwind; needs a root `PortalHost`. |

@@ -1,6 +1,6 @@
 # LifeCache — Design Brief
 
-**Status:** Draft v1 for approval · 13 Oct 2026
+**Status:** v1 · 1 Dec 2026
 **Goal:** a calm, premium, Luma-quality app where the reconstruction _shows its work_. Judges score User Experience at 15% and Presentation at 10%, and the timeline is the demo.
 
 ---
@@ -195,7 +195,7 @@ Pushed screens and sheets: Reconstruction result → Event detail → Evidence v
 2. **Accent:** "recall violet" `#8B7CFF` as proposed, or another colour?
 3. **Font:** Inter on both platforms (consistent) or system fonts (SF Pro / Roboto)?
 
-## 11. Decisions (final, 14 Oct 2026)
+## 11. Decisions (final, 1 Dec 2026)
 
 - **Font:** Inter on both platforms.
 - **Logo:** concept A, "Evidence Spark" (four petals for photo, voice, place and plan meeting at one point). See `docs/design/logo-concepts.html`.

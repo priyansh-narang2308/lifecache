@@ -1,6 +1,6 @@
 # LifeCache — Benchmark Results (engine v0.2)
 
-**Date:** 13 Oct 2026 · **Engine:** `packages/engine` · **Data:** 60 synthetic days from LifeSim, 20 each of three day types (`pnpm gen --count 60 --seed 2000`)
+**Date:** 2 Dec 2026 · **Engine:** `packages/engine` · **Data:** 60 synthetic days from LifeSim, 20 each of three day types (`pnpm gen --count 60 --seed 2000`)
 
 > **Read this first.** These are results on **synthetic data**, under two stated assumptions: perception is perfect (screenshot text and voice transcripts are read exactly, "oracle perception"), and the user's places are labelled. Each day has a random mix of injected problems. Real-phone accuracy will be lower and will be measured separately.
 

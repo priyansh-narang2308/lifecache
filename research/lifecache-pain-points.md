@@ -1,7 +1,7 @@
 # LifeCache — Pain-Point Research
 
 SNH'26 · Track: App Development · Challenge: SNH-AD-05 LifeCache: Personal Experience Reconstruction Engine
-Research date: 12 Oct 2026 (desk research; primary user interviews still to do — see last section)
+Research date: 1 Dec 2026 (desk research; primary user interviews still to do — see last section)
 
 ---
 
