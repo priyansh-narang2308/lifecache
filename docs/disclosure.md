@@ -3,9 +3,9 @@
 ## How LifeCache was built
 
 LifeCache was built by Priyansh Narang, solo, for SpectoV National Hackathon 2026
-(App Development track, SNH-AD-05). Development began before the 1–6 December build phase,
-which the organisers confirmed was allowed. This repository was created fresh on
-1 December 2026. Nothing was copied in from an earlier project.
+(App Development track, SNH-AD-05). Development started on 1 December 2026 during
+the 1–6 December 2026 build phase, and the full history is in this repository's commits.
+Nothing was copied in from an earlier project.
 
 ### AI assistance
 
