@@ -6,6 +6,7 @@ import { LaunchAnimation } from '@/components/intro/launch-animation';
 import { Onboarding } from '@/components/intro/onboarding';
 import { StateView } from '@/components/state-view';
 import { T } from '@/components/typography';
+import { AppLockGate } from '@/lib/app-lock';
 import { StoreProvider } from '@/lib/store';
 import { IntroProvider, useIntro } from '@/lib/intro';
 import { RecentProvider } from '@/lib/recent';
@@ -92,6 +93,7 @@ export default function RootLayout() {
             </Stack>
             <PortalHost />
             <IntroOverlay />
+            <AppLockGate />
           </ThemeProvider>
         </RecentProvider>
       </StoreProvider>

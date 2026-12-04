@@ -14,7 +14,8 @@ import { localClock } from '@lifecache/engine';
 import { useTokens } from '@/lib/use-tokens';
 import { ai } from '@/modules/lifecache-ai';
 import { ocr } from '@/modules/lifecache-ocr';
-import { haptic } from '@/lib/preferences';
+import { haptic, usePreferences } from '@/lib/preferences';
+import { setAppLock, useUnlockName } from '@/lib/app-lock';
 import { useRouter } from 'expo-router';
 import {
   ChartColumnIcon,
@@ -22,13 +23,14 @@ import {
   CpuIcon,
   LockIcon,
   LockOpenIcon,
+  ScanFaceIcon,
   ShieldAlertIcon,
   ShieldCheckIcon,
   Trash2Icon,
   type LucideIcon,
 } from 'lucide-react-native';
 import * as React from 'react';
-import { Alert, Platform, Pressable, View } from 'react-native';
+import { Alert, Platform, Pressable, Switch, View } from 'react-native';
 
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -269,6 +271,43 @@ function Models() {
 }
 
 /** Delete every record, answer, recording and log, after saying exactly what goes. */
+/** Face ID / fingerprint before LifeCache opens. Off by default; turning it on needs an unlock. */
+function AppLock() {
+  const t = useTokens();
+  const { appLock } = usePreferences();
+  const name = useUnlockName();
+  const toggle = () => setAppLock(!appLock);
+  return (
+    <Surface className="mt-3 overflow-hidden">
+      <Pressable
+        onPress={toggle}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: appLock }}
+        accessibilityLabel={`Lock with ${name}`}
+        className="flex-row items-center gap-3 px-4 py-3.5 active:opacity-70">
+        <View className="h-8 w-8 items-center justify-center rounded-tile bg-accent/15">
+          <ScanFaceIcon size={16} color={t.accent} strokeWidth={2.4} />
+        </View>
+        <View className="flex-1 gap-0.5">
+          <T className="font-inter-medium text-[15px] text-foreground">Lock with {name}</T>
+          <T variant="meta" className="text-[13px] leading-[18px]">
+            Ask before LifeCache opens, and after 30 seconds away
+          </T>
+        </View>
+        <Switch
+          value={appLock}
+          onValueChange={toggle}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          trackColor={{ true: t.accent, false: 'rgba(255,255,255,0.14)' }}
+          thumbColor="#FFFFFF"
+          ios_backgroundColor="rgba(255,255,255,0.14)"
+        />
+      </Pressable>
+    </Surface>
+  );
+}
+
 function DeleteEverything() {
   const deleteAll = useDeleteEverything();
   const recent = useRecent();
@@ -347,6 +386,7 @@ export default function PrivacyScreen() {
       </Surface>
 
       <Heading>Your data</Heading>
+      <AppLock />
       <DeleteEverything />
     </Screen>
   );

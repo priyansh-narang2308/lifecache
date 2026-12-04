@@ -27,12 +27,12 @@ SpectoV National Hackathon 2026 · App Development · **SNH-AD-05: Personal Expe
 
 <!-- Replace YOUR_VIDEO_ID with the YouTube video id once the video is uploaded. -->
 <p align="center">
-  <a href="https://youtu.be/YOUR_VIDEO_ID" title="Watch the LifeCache demo on YouTube">
+  <a href="https://youtu.be/zA7vT45ZlLo" title="Watch the LifeCache demo on YouTube">
     <img src="docs/images/demo-thumbnail.png" alt="Watch the LifeCache demo (4:26)" width="80%" />
   </a>
 </p>
 
-<p align="center"><a href="https://youtu.be/YOUR_VIDEO_ID"><b>Watch the 4-minute demo on YouTube</b></a></p>
+<p align="center"><a href="https://youtu.be/zA7vT45ZlLo"><b>Watch the 4-minute demo on YouTube</b></a></p>
 
 ---
 
@@ -51,13 +51,21 @@ LifeCache reads those pieces on the phone, rebuilds the day as a set of events, 
 questions in plain words. Every sentence it writes is linked to the records behind it, and every
 statement is marked as one of three kinds:
 
-| | Meaning | Example |
-| --- | --- | --- |
-| **Evidence** | A record directly shows it | "At 10:15 you recorded a voice note" |
-| **Inference** | Worked out by a named rule, with a confidence score | "You probably stayed: location data stopped for 34 minutes, but the phone was in use" |
-| **Conflict** | Two records disagree; both sides are shown and you settle it | "The calendar says Room 204; the GPS and your notes say Seminar Hall B, 340 m away" |
+|               | Meaning                                                      | Example                                                                               |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| **Evidence**  | A record directly shows it                                   | "At 10:15 you recorded a voice note"                                                  |
+| **Inference** | Worked out by a named rule, with a confidence score          | "You probably stayed: location data stopped for 34 minutes, but the phone was in use" |
+| **Conflict**  | Two records disagree; both sides are shown and you settle it | "The calendar says Room 204; the GPS and your notes say Seminar Hall B, 340 m away"   |
 
 Everything runs on the phone: there is no server and no account, and the database is encrypted.
+
+## Who it's for
+
+- **Students** who need to recall what happened in a class, a presentation or a group project.
+- **Anyone with a dispute or claim** (insurance, a missed appointment, a disagreement about where
+  or when something happened) who needs an account they can check, not a guess.
+- **Families and caregivers** helping someone piece together a day they can't fully remember.
+- **Privacy-conscious people** who want this without uploading their life to a server.
 
 ## Screens
 
@@ -161,12 +169,12 @@ account, so an answer can never state something the evidence doesn't support.
 Measured on 60 simulated days with a known ground truth: presentation days, class days and trips,
 with wrong rooms, late starts, GPS dead zones and a dead phone mixed in.
 
-| Metric | LifeCache | Stay-point baseline | Trusting the calendar |
-| --- | :---: | :---: | :---: |
-| Events found (F1) | **97%** | 75% | 33% |
-| Right place | **100%** | 97% | 46% |
-| Evidence on the right event | **97%** | 81% | 30% |
-| Planted conflicts caught | **100%**, no false alarms | 0% | 0% |
+| Metric                      |         LifeCache         | Stay-point baseline | Trusting the calendar |
+| --------------------------- | :-----------------------: | :-----------------: | :-------------------: |
+| Events found (F1)           |          **97%**          |         75%         |          33%          |
+| Right place                 |         **100%**          |         97%         |          46%          |
+| Evidence on the right event |          **97%**          |         81%         |          30%          |
+| Planted conflicts caught    | **100%**, no false alarms |         0%          |          0%           |
 
 - **Calibrated confidence:** Brier score 0.010 on 30 held-out days, against 0.026 for a constant
   guess.
@@ -179,14 +187,14 @@ will be lower. Method and full results: [docs/benchmark.md](docs/benchmark.md).
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| App | Expo SDK 57, React Native 0.86, Expo Router, NativeWind, Reanimated |
-| Engine | Pure TypeScript, no platform code, 96 unit tests |
-| Storage | SQLite with SQLCipher via `expo-sqlite`, key in `expo-secure-store` |
+| Layer            | Technology                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| App              | Expo SDK 57, React Native 0.86, Expo Router, NativeWind, Reanimated                                                      |
+| Engine           | Pure TypeScript, no platform code, 96 unit tests                                                                         |
+| Storage          | SQLite with SQLCipher via `expo-sqlite`, key in `expo-secure-store`                                                      |
 | On-device models | Apple Vision, Speech, NaturalLanguage and Apple Intelligence on iOS; ML Kit and the Android speech recogniser on Android |
-| Native modules | Swift and Kotlin: `lifecache-ocr`, `lifecache-ai`, `lifecache-android` |
-| Testing | LifeSim (simulated days with a known truth) and an accuracy benchmark against two baselines |
+| Native modules   | Swift and Kotlin: `lifecache-ocr`, `lifecache-ai`, `lifecache-android`                                                   |
+| Testing          | LifeSim (simulated days with a known truth) and an accuracy benchmark against two baselines                              |
 
 ## Run it
 
@@ -219,12 +227,11 @@ cd apps/mobile && pnpm typecheck
 
 ## Repository
 
-| Path | Contents |
-| --- | --- |
-| [`apps/mobile`](apps/mobile) | The Expo / React Native app: screens, components, sources and native modules |
-| [`packages/engine`](packages/engine) | The reconstruction engine |
-| [`tools/lifesim`](tools/lifesim) | Generator for simulated days with a known truth |
-| [`tools/bench`](tools/bench) | Accuracy benchmark against the truth and two baselines |
-| [`docs`](docs) | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md) |
-| [`research`](research) | Problem research, engine design and feasibility notes |
-
+| Path                                 | Contents                                                                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`apps/mobile`](apps/mobile)         | The Expo / React Native app: screens, components, sources and native modules                                                                               |
+| [`packages/engine`](packages/engine) | The reconstruction engine                                                                                                                                  |
+| [`tools/lifesim`](tools/lifesim)     | Generator for simulated days with a known truth                                                                                                            |
+| [`tools/bench`](tools/bench)         | Accuracy benchmark against the truth and two baselines                                                                                                     |
+| [`docs`](docs)                       | [PRD](docs/PRD.md), [architecture](docs/architecture.md), [benchmark](docs/benchmark.md), [design brief](docs/design-brief.md), [roadmap](docs/roadmap.md) |
+| [`research`](research)               | Problem research, engine design and feasibility notes                                                                                                      |

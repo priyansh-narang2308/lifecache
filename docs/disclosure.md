@@ -3,8 +3,9 @@
 ## How LifeCache was built
 
 LifeCache was built by Priyansh Narang, solo, for SpectoV National Hackathon 2026
-(App Development track, SNH-AD-05), during the 1–6 December 2026 build phase; the full
-history is in this repository's commits. Nothing was copied in from an earlier project.
+(App Development track, SNH-AD-05). Development began before the 1–6 December build phase,
+which the organisers confirmed was allowed. This repository was created fresh on
+1 December 2026. Nothing was copied in from an earlier project.
 
 ### AI assistance
 
@@ -21,31 +22,31 @@ history is in this repository's commits. Nothing was copied in from an earlier p
 
 ## On-device models the app uses
 
-| What | iPhone | Android |
-| --- | --- | --- |
-| Text in screenshots | Apple Vision (built into iOS) | Google ML Kit Text Recognition, Latin model bundled in the app (`com.google.mlkit:text-recognition`, Google APIs Terms of Service) |
-| Voice note transcripts | Apple Speech, on-device recognition only | Android `SpeechRecognizer`, on-device (Android 13+) |
-| Related words for questions | Apple NaturalLanguage word embeddings | Built-in word groups (LifeCache's own) |
-| Writing answers | Apple Intelligence (Foundation Models), every sentence checked against the evidence | Template sentences (LifeCache's own) |
+| What                        | iPhone                                                                              | Android                                                                                                                            |
+| --------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Text in screenshots         | Apple Vision (built into iOS)                                                       | Google ML Kit Text Recognition, Latin model bundled in the app (`com.google.mlkit:text-recognition`, Google APIs Terms of Service) |
+| Voice note transcripts      | Apple Speech, on-device recognition only                                            | Android `SpeechRecognizer`, on-device (Android 13+)                                                                                |
+| Related words for questions | Apple NaturalLanguage word embeddings                                               | Built-in word groups (LifeCache's own)                                                                                             |
+| Writing answers             | Apple Intelligence (Foundation Models), every sentence checked against the evidence | Template sentences (LifeCache's own)                                                                                               |
 
 ## Software
 
 The app is built on open-source software. Main dependencies (all used unmodified):
 
-| Package | Licence | Used for |
-| --- | --- | --- |
-| Expo SDK 57 (`expo`, `expo-router`, `expo-sqlite`, `expo-location`, `expo-media-library`, `expo-calendar`, `expo-audio`, `expo-file-system`, `expo-secure-store`, `expo-haptics`, `expo-blur`, …) | MIT | App framework, navigation, device APIs |
-| React 19, React Native 0.86 | MIT | UI |
-| SQLCipher (through `expo-sqlite`) | BSD-style | Encrypting the database |
-| React Native Reusables, `@rn-primitives/*` | MIT | Starting template and UI primitives |
-| NativeWind 4, Tailwind CSS 3, `tailwind-merge`, `clsx` | MIT | Styling |
-| `class-variance-authority` | Apache-2.0 | Component variants |
-| `react-native-reanimated`, `react-native-worklets` | MIT | Animation |
-| `react-native-svg` | MIT | Drawing the day map, timeline rail and logo |
-| `react-native-screens`, `react-native-safe-area-context` | MIT | Navigation and layout |
-| `lucide-react-native` | ISC | Icons |
-| `pdf-lib` | MIT | Reading a PDF's title and dates |
-| `fflate` | MIT | Opening WhatsApp exports and Office files (both are zip files) |
+| Package                                                                                                                                                                                           | Licence    | Used for                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------- |
+| Expo SDK 57 (`expo`, `expo-router`, `expo-sqlite`, `expo-location`, `expo-media-library`, `expo-calendar`, `expo-audio`, `expo-file-system`, `expo-secure-store`, `expo-haptics`, `expo-blur`, …) | MIT        | App framework, navigation, device APIs                         |
+| React 19, React Native 0.86                                                                                                                                                                       | MIT        | UI                                                             |
+| SQLCipher (through `expo-sqlite`)                                                                                                                                                                 | BSD-style  | Encrypting the database                                        |
+| React Native Reusables, `@rn-primitives/*`                                                                                                                                                        | MIT        | Starting template and UI primitives                            |
+| NativeWind 4, Tailwind CSS 3, `tailwind-merge`, `clsx`                                                                                                                                            | MIT        | Styling                                                        |
+| `class-variance-authority`                                                                                                                                                                        | Apache-2.0 | Component variants                                             |
+| `react-native-reanimated`, `react-native-worklets`                                                                                                                                                | MIT        | Animation                                                      |
+| `react-native-svg`                                                                                                                                                                                | MIT        | Drawing the day map, timeline rail and logo                    |
+| `react-native-screens`, `react-native-safe-area-context`                                                                                                                                          | MIT        | Navigation and layout                                          |
+| `lucide-react-native`                                                                                                                                                                             | ISC        | Icons                                                          |
+| `pdf-lib`                                                                                                                                                                                         | MIT        | Reading a PDF's title and dates                                |
+| `fflate`                                                                                                                                                                                          | MIT        | Opening WhatsApp exports and Office files (both are zip files) |
 
 Development tools: TypeScript (Apache-2.0), Vitest (MIT), tsx (MIT), and for generating the
 simulated days, `sharp` (Apache-2.0) and `piexifjs` (MIT).
